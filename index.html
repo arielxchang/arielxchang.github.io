@@ -206,6 +206,19 @@ main .contact-page p{margin-left:auto;margin-right:auto}
 .about-artwork{margin:32px 0 0}
 .about-artwork img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 @media(max-width:650px){.personal-about .personal-interests{margin-top:20px}main [data-view="linocut"] .printmaking-pair{margin-bottom:34px}}
+
+/* One consistent gallery format for both relief-print studies. */
+main [data-view="linocut"] .printmaking-pair{margin:30px 0 46px}
+main [data-view="linocut"] .printmaking-pair+.printmaking-pair{padding-top:0;border-top:0}
+main [data-view="linocut"] .printmaking-pair h2{margin:0 0 16px}
+main [data-view="linocut"] .art-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+main [data-view="linocut"] .print-crop{aspect-ratio:4/3;width:100%}
+main [data-view="linocut"] .fish-carve img{width:103.78%;left:53.31%;top:56.94%}
+main [data-view="linocut"] .fish-finish img{width:79.04%;left:48.82%;top:52.4%}
+main [data-view="linocut"] .orchid-crop img{width:119.13%;left:53.91%;top:61.74%}
+main [data-view="linocut"] .orchid-finish img{width:127.44%;left:51.51%;top:43.95%}
+main [data-view="linocut"] .art-process-grid figcaption{padding:9px 0 0;line-height:1.45;font-size:12px}
+@media(max-width:540px){main [data-view="linocut"] .printmaking-pair{margin:25px 0 36px}main [data-view="linocut"] .art-process-grid{gap:12px}main [data-view="linocut"] .art-process-grid figcaption{font-size:11px}}
 </style>
 </head>
 <body>
