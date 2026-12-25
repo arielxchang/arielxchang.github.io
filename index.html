@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ariel Chang — multidisciplinary engineering student at Purdue University. Selected work in mechanical design, CAD, and fabrication.">
+<meta name="description" content="Ariel Chang — multidisciplinary engineering student at Purdue University. Projects in mechanical design, CAD, and fabrication.">
 <title>Ariel Chang — Engineering & Design</title>
 <style>
 :root{--ink:#272d2a;--muted:#5c665e;--paper:#f7f7f2;--line:#d6d9d1;--accent:#31564a;--white:#fff;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
@@ -108,6 +108,28 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 #email-address a{font-size:17px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:650px){[data-view="work"] .projects{grid-template-columns:1fr;gap:28px;padding-bottom:35px}[data-view="work"] .project-card,[data-view="work"] .project-card.wide{gap:12px;padding-top:12px}[data-view="work"] .project-title h3{font-size:32px}}
 
+
+/* Shared gallery typography and tighter technical drawing previews. */
+.hero{border-bottom:0}
+.hero .intro{margin-bottom:0}
+[data-view="work"] .section-head{padding-top:25px}
+[data-view="work"] .projects{gap:34px 32px;padding-bottom:36px}
+[data-view="work"] .project-card,[data-view="work"] .project-card.wide,.creative-card{border-top:0;padding-top:0;gap:12px}
+[data-view="work"] .project-info{gap:4px}
+[data-view="work"] .project-title{order:-1}
+[data-view="work"] .project-title h3,.creative-label h3{font:600 17px/1.4 var(--sans);letter-spacing:.065em;text-transform:uppercase;max-width:none;margin:0}
+[data-view="work"] .project-info .project-year{font-size:12px;margin:0;line-height:1.5}
+[data-view="work"] .project-info .meta,.creative-label p{font-size:13px;line-height:1.5;margin:0}
+.creative-label{display:block;padding:11px 0 0}
+[data-view="work"] .home-art{border-top:1px solid var(--line);padding-top:7px}
+[data-view="work"] .project-picture.drawing-pair{gap:2.5%;padding:3%}
+[data-view="work"] .drawing-pair .project-image.drawing-view,.drawing-section .media.drawing-view{position:relative;overflow:hidden;display:block;width:100%;height:auto;padding:0;background:#fff;aspect-ratio:1.04;max-height:none}
+.drawing-view.engine-view{--crop-left:.035;--crop-top:.065;--crop-width:.635}
+.drawing-view.boat-view{--crop-left:.07;--crop-top:.075;--crop-width:.63}
+[data-view="work"] .drawing-pair .drawing-view img,.drawing-section .drawing-view img{position:absolute;display:block;width:calc(100% / var(--crop-width));height:auto;max-width:none;max-height:none;left:calc(-100% * var(--crop-left) / var(--crop-width));top:calc(-100% * var(--crop-top) / .86);object-fit:unset;padding:0;margin:0;transform:none}
+.drawing-section .media.drawing-view{max-width:820px;margin:16px auto}
+@media(max-width:650px){[data-view="work"] .projects{gap:28px}[data-view="work"] .project-title h3,.creative-label h3{font-size:16px;letter-spacing:.055em}}
+
 </style>
 </head>
 <body>
@@ -121,7 +143,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <figure class="hero-art fish-hero"><a href="#linocut" aria-label="View my fish linocut artwork">
 <div class="art-frame"><img src="assets/fish-print-block.webp" alt="My hand-carved fish linocut print in dark ink"></div></a></figure>
 <h1>Ariel Chang</h1>
-<p class="intro">I’m a multidisciplinary engineering student at Purdue, exploring the intersection of engineering, art, and hands-on making.</p><a class="work-down" href="#projects">Selected work <span aria-hidden="true">↓</span></a></div>
+<p class="intro">I’m a multidisciplinary engineering student at Purdue, exploring the intersection of engineering, art, and hands-on making.</p></div>
   <div class="section-head" id="projects">
 <h2>Engineering &amp; design</h2><span>2024–2026</span></div>
   <div class="projects">
@@ -132,7 +154,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="project-info">
 <p class="project-year">Purdue University · 2025</p>
 <div class="project-title">
-<h3>Autonomous Raspberry Pi robot</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Autonomous Raspberry Pi robot</h3></div>
 <p class="meta">Robotics, mechanical design &amp; Python</p></div></a>
 
 <a class="project-card" href="#toy-trucks">
@@ -141,7 +163,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="project-info">
 <p class="project-year">CAPS · 2024</p>
 <div class="project-title">
-<h3>Wooden toy trucks</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Wooden toy trucks</h3></div>
 <p class="meta">Product design, CAD/CAM &amp; fabrication</p></div></a>
 <a class="project-card" href="#carnival">
 <div class="project-picture">
@@ -149,16 +171,16 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="project-info">
 <p class="project-year">CAPS · 2025</p>
 <div class="project-title">
-<h3>Strongman carnival game</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Strongman carnival game</h3></div>
 <p class="meta">Mechanical design, welding &amp; fabrication</p></div></a>
 <a class="project-card wide" href="#me164">
 <div class="project-picture drawing-pair">
-<div class="project-image drawing"><img src="assets/air-engine.png" alt="Annotated isometric air engine assembly drawing with bill of materials"></div>
-<div class="project-image drawing"><img src="assets/boat.png" alt="Dimensioned boat drawing with geometric tolerances"></div></div>
+<div class="project-image drawing drawing-view engine-view"><img src="assets/air-engine.png" alt="Annotated isometric detail of the air engine assembly"></div>
+<div class="project-image drawing drawing-view boat-view"><img src="assets/boat.png" alt="Dimensioned boat drawing with geometric tolerances"></div></div>
 <div class="project-info">
 <p class="project-year">Purdue University · 2025</p>
 <div class="project-title">
-<h3>ME 164 — Engineering graphics</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>ME 164 — Engineering graphics</h3></div>
 <p class="meta">Assembly documentation, orthographic drawings &amp; GD&amp;T</p></div></a>
 <a class="project-card" href="#wheel-rim">
 <div class="project-picture">
@@ -166,7 +188,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="project-info">
 <p class="project-year">Purdue University · ME 164 · 2025</p>
 <div class="project-title">
-<h3>Wheel rim design</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Wheel rim design</h3></div>
 <p class="meta">Siemens NX · 3D modeling &amp; section views</p></div></a>
 <a class="project-card" href="#alignment-jig">
 <div class="project-picture">
@@ -174,7 +196,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="project-info">
 <p class="project-year">Manufacturing engineering internship · 2026</p>
 <div class="project-title">
-<h3>Custom alignment jig</h3><span class="arrow" aria-hidden="true">↗</span></div>
+<h3>Custom alignment jig</h3></div>
 <p class="meta">Mechanical design, prototyping &amp; fabrication</p></div></a>
 </div>
 <section class="home-art" aria-labelledby="art-heading">
@@ -185,25 +207,25 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="creative-label">
 <div>
 <h3>Fish linocut</h3>
-<p>Traditional art · Relief printing</p></div><span aria-hidden="true">↗</span></div></a>
+<p>Traditional art · Relief printing</p></div></div></a>
 <a class="creative-card" href="#orchid">
 <div class="creative-image pendant-thumb"><img src="assets/orchid-cutout.webp" alt="Handmade metal orchid pendant"></div>
 <div class="creative-label">
 <div>
 <h3>Orchid pendant</h3>
-<p>Metalwork · Jewelry</p></div><span aria-hidden="true">↗</span></div></a>
+<p>Metalwork · Jewelry</p></div></div></a>
 <a class="creative-card" href="#ascii">
 <div class="creative-image ascii-thumb"><img src="assets/ascii-fish.webp" alt="School of fish rendered as ASCII characters"></div>
 <div class="creative-label">
 <div>
 <h3>ASCII studies</h3>
-<p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div><span aria-hidden="true">↗</span></div></a></div></section>
+<p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div></div></a></div></section>
   <div class="work-summary">
 <h2>Beyond the classroom</h2>
 <div>
 <p>My experience in manufacturing, structural steel detailing, and power systems informs how I approach design. I enjoy moving between CAD, technical documentation, and hands-on fabrication.</p><a class="button light" href="#about">Experience & skills ↗</a></div></div>
 </section>
-<section class="view detail internship-jig" data-view="alignment-jig" hidden><a href="#work" class="back">← Selected work</a>
+<section class="view detail internship-jig" data-view="alignment-jig" hidden><a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Manufacturing engineering / internship</p>
@@ -224,7 +246,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <p class="publication-note">This view represents a remodeled version of the alignment jig, shared with permission. Original engineering drawings, dimensions and specifications are not included.</p>
 <div class="detail-nav"><a href="#work">← All work</a><a href="#robot">Explore the Raspberry Pi robot →</a></div></section>
 <section class="view detail" data-view="robot" hidden>
-<a href="#work" class="back">← Selected work</a>
+<a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Robotics / mechanical design / programming</p>
@@ -252,7 +274,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="detail-nav"><a href="#work">← All work</a><a href="#toy-trucks">Next: Wooden toy trucks →</a></div></section>
 
 <section class="view detail" data-view="toy-trucks" hidden>
-<a href="#work" class="back">← Selected work</a>
+<a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Product design / fabrication</p>
@@ -271,7 +293,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <p>Working on a real, physical object connected my interest in CAD to practical fabrication and assembly.</p></div></div>
 <div class="detail-nav"><a href="#robot">← Raspberry Pi robot</a><a href="#carnival">Next: Carnival games →</a></div></section>
 <section class="view detail" data-view="carnival" hidden>
-<a href="#work" class="back">← Selected work</a>
+<a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Mechanical design / fabrication</p>
@@ -298,7 +320,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <figcaption>The steel mechanism I welded and manufactured, before installation.</figcaption></figure></section>
 <div class="detail-nav"><a href="#toy-trucks">← Wooden toy trucks</a><a href="#me164">Next: Engineering graphics →</a></div></section>
 <section class="view detail" data-view="me164" hidden>
-<a href="#work" class="back">← Selected work</a>
+<a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Engineering graphics / technical documentation</p>
@@ -311,13 +333,13 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="drawing-section">
 <h2>Air engine assembly</h2>
 <p>An annotated isometric assembly drawing that identifies the major engine components, materials, and fasteners, with a bill of materials.</p>
-<figure class="media"><img src="assets/air-engine.png" alt="Full air engine assembly drawing showing the flywheel, cylinder, piston, shafts, valves, base, component labels and bill of materials"></figure>
-<p class="caption">Assembly drawing · Sheet 1. Ariel Chang is identified as the drawing author.</p><a class="button light" href="assets/air-engine.pdf" download="air-engine.pdf">Download air engine drawing ↓</a></div>
+<figure class="media drawing-view engine-view"><img src="assets/air-engine.png" alt="Detail of air engine assembly drawing showing the flywheel, cylinder, piston, shafts, valves, base, component labels"></figure>
+<p class="caption">Assembly drawing by Ariel Chang · Full drawing with bill of materials available below.</p><a class="button light" href="assets/air-engine.pdf" download="air-engine.pdf">Download air engine drawing ↓</a></div>
 <div class="drawing-section">
 <h2>Boat technical drawing</h2>
 <p>Orthographic views communicate geometry, hole locations and dimensions, with geometric dimensioning and tolerancing (GD&amp;T), datum references, material and surface finish requirements.</p>
-<figure class="media"><img src="assets/boat.png" alt="Full boat drawing with orthographic views, datum references and dimensional and geometric tolerances"></figure>
-<p class="caption">Boat drawing · Sheet 1. Ariel Chang is identified as the drawing author.</p><a class="button light" href="assets/boat.pdf" download="boat.pdf">Download boat drawing ↓</a></div>
+<figure class="media drawing-view boat-view"><img src="assets/boat.png" alt="Detail of boat drawing with orthographic views, datum references and dimensional and geometric tolerances"></figure>
+<p class="caption">Boat drawing by Ariel Chang · Full dimensioned drawing available below.</p><a class="button light" href="assets/boat.pdf" download="boat.pdf">Download boat drawing ↓</a></div>
 <div class="detail-body">
 <h2>Technical communication</h2>
 <div>
@@ -325,7 +347,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <p>Both drawings belong to the same ME 164 coursework project. They are presented as technical documentation, not as evidence of a manufactured or tested system.</p></div></div>
 <div class="detail-nav"><a href="#carnival">← Carnival games</a><a href="#wheel-rim">Next: Wheel rim design →</a></div></section>
 
-<section class="view detail" data-view="wheel-rim" hidden><a href="#work" class="back">← Selected work</a>
+<section class="view detail" data-view="wheel-rim" hidden><a href="#work" class="back">← Work</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Engineering graphics / CAD modeling</p>
@@ -354,20 +376,20 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 <div class="creative-label">
 <div>
 <h3>Fish linocut</h3>
-<p>Traditional art · Relief printing</p></div><span aria-hidden="true">↗</span></div></a>
+<p>Traditional art · Relief printing</p></div></div></a>
 <a class="creative-card" href="#orchid">
 <div class="creative-image pendant-thumb"><img src="assets/orchid-cutout.webp" alt="Handmade metal orchid pendant"></div>
 <div class="creative-label">
 <div>
 <h3>Orchid pendant</h3>
-<p>Metalwork · Jewelry</p></div><span aria-hidden="true">↗</span></div></a>
+<p>Metalwork · Jewelry</p></div></div></a>
 <a class="creative-card" href="#ascii">
 <div class="creative-image ascii-thumb"><img src="assets/ascii-fish.webp" alt="School of fish rendered as ASCII characters"></div>
 <div class="creative-label">
 <div>
 <h3>ASCII studies</h3>
-<p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div><span aria-hidden="true">↗</span></div></a></div>
-<div class="detail-nav"><a href="#work">← Selected engineering work</a></div></section>
+<p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div></div></a></div>
+<div class="detail-nav"><a href="#work">← Engineering &amp; design</a></div></section>
 <section class="view detail ascii-detail" data-view="ascii" hidden><a href="#art" class="back">← Art &amp; code</a>
 <div class="detail-intro">
 <div>
