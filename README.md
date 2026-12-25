@@ -1,6 +1,6 @@
 # Ariel Chang — Engineering & Design portfolio
 
-A responsive static website that needs no build step or third-party services. It includes a work gallery, three project details, a profile, and a print-friendly and downloadable public résumé. The air engine PDF is the original supplied file; the boat PDF is a web-optimized copy of the supplied drawing.
+A responsive static website that needs no build step or third-party services. It includes a work gallery, four project details, a profile, and a print-friendly and downloadable public résumé. The air engine PDF is the original supplied file; the boat PDF is a web-optimized copy of the supplied drawing.
 
 ## Local preview
 
