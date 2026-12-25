@@ -34,30 +34,94 @@ button{border:1px solid transparent;background:none;font:inherit;color:var(--ink
 footer{margin-top:30px;font-size:12px;color:var(--mute)}
 @media(max-width:540px){main{padding:20px 18px 32px}header{margin-bottom:30px}.caption{flex-direction:column;gap:4px}.controls{gap:18px}.stage{aspect-ratio:1.85}}
 @media(prefers-reduced-motion:reduce){.frame{transition:none}.stamp.active img{animation:none}}
+.stage{aspect-ratio:900/430;background:transparent;overflow:visible}.stage canvas{width:100%;height:100%;display:block;background:transparent}@media(max-width:540px){.stage{aspect-ratio:900/430}}
 </style></head>
 <body><main>
 <header><a href="./#linocut">← Fish linocut</a><span>ariel chang</span></header>
-<h1>From carving to print</h1><p>A short motion study using three photographs of my linocut process.</p>
-<div class="stage" aria-label="Linocut process animation">
-<div class="frame carving active"><img src="assets/fish-carving.webp" alt="Fish carved into uninked linoleum, oriented horizontally"></div>
-<div class="frame stamp"><img src="assets/fish-print-block.webp" alt="Inked linocut block, with the fish facing left"></div>
-<div class="frame print"><img src="assets/fish-print.webp" alt="Finished dark blue ink print, with the fish facing right"></div>
-</div>
-<div class="caption"><span id="stage-label" aria-live="polite">Carving</span><span id="stage-description">Cut the image into the surface.</span></div>
+<h1>From carving to print</h1><p>An illustrated motion study of carving, inking and printing my fish linocut.</p>
+<div class="stage"><canvas id="fish" width="900" height="430" role="img" aria-label="A carving tool, ink roller and relief print animate the making of a fish linocut."></canvas></div>
+<div class="caption"><span id="stage-label" aria-live="polite">Carving</span><span id="stage-description">Carve the negative spaces.</span></div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <div class="controls">
-<div class="steps" aria-label="Choose a stage"><button type="button" data-step="0" aria-current="step">Carving</button><button type="button" data-step="1">Stamp</button><button type="button" data-step="2">Print</button></div>
+<div class="steps" aria-label="Choose a stage"><button type="button" data-step="0" aria-current="step">Carving</button><button type="button" data-step="1">Inking</button><button type="button" data-step="2">Print</button></div>
 <div><button id="toggle" type="button">Pause</button><button id="replay" type="button">Replay</button></div></div>
-<footer>Animation concept · Original process photographs</footer>
+<footer>Motion study · Based on my original linocut print</footer>
 </main><script>
-const frames=[...document.querySelectorAll('.frame')],buttons=[...document.querySelectorAll('[data-step]')],stages=[['Carving','Cut the image into the surface.'],['Stamp','Ink the raised surface.'],['Print','Transfer the image to paper.']],duration=[2300,2600,2600],total=duration.reduce((a,b)=>a+b,0),starts=[0,duration[0],duration[0]+duration[1]];
-const toggle=document.getElementById('toggle'),replay=document.getElementById('replay'),bar=document.getElementById('progress');
-let elapsed=0,last=null,current=-1,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function show(index){if(index===current)return;current=index;frames.forEach((el,i)=>{el.classList.toggle('active',i===index);el.setAttribute('aria-hidden',String(i!==index));});buttons.forEach((el,i)=>{if(i===index)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});document.getElementById('stage-label').textContent=stages[index][0];document.getElementById('stage-description').textContent=stages[index][1];}
-function render(){document.querySelector(".stage").classList.toggle("paused",!running);let index=elapsed<starts[1]?0:elapsed<starts[2]?1:2;show(index);bar.style.width=(elapsed/total*100)+'%';toggle.textContent=running?'Pause':'Play';}
-function tick(now){if(running&&last!==null){elapsed+=Math.min(now-last,100);if(elapsed>=total){elapsed=total;running=false;}}last=now;render();requestAnimationFrame(tick);}
-toggle.addEventListener('click',()=>{if(elapsed>=total)elapsed=0;running=!running;render();});
-replay.addEventListener('click',()=>{elapsed=0;running=true;render();});
-buttons.forEach((b,i)=>b.addEventListener('click',()=>{elapsed=starts[i];running=false;render();}));
-render();requestAnimationFrame(tick);
+const canvas=document.querySelector('#fish'),ctx=canvas.getContext('2d'),W=900,H=430;
+const X=78,Y=78,FW=744,FH=272;
+const labels=[['Carving','Carve the negative spaces.'],['Inking','Roll ink onto the raised relief.'],['Printing','Press and lift to reveal the reversed impression.']];
+const starts=[0,4.6,7.3,11.2],total=starts[3],buttons=[...document.querySelectorAll('[data-step]')],toggle=document.querySelector('#toggle'),bar=document.querySelector('#progress');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+let ink,relief,ready=false,elapsed=0,last=0,current=-1,running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const make=()=>{const el=document.createElement('canvas');el.width=FW;el.height=FH;return el};
+const photo=new Image();
+photo.onload=()=>{
+  const source=make(),sc=source.getContext('2d');sc.drawImage(photo,200,120,1150,420,0,0,FW,FH);
+  const d=sc.getImageData(0,0,FW,FH),mask=new Float32Array(FW*FH);
+  for(let i=0;i<mask.length;i++){let p=i*4;const l=.2126*d.data[p]+.7152*d.data[p+1]+.0722*d.data[p+2];mask[i]=clamp((142-l)/95);}
+  ink=make();relief=make();const ic=ink.getContext('2d'),rc=relief.getContext('2d'),a=ic.createImageData(FW,FH),b=rc.createImageData(FW,FH);
+  for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){
+    const i=y*FW+x,p=i*4,m=mask[i],n=mask[Math.max(0,y-2)*FW+Math.max(0,x-2)],edge=m-n;
+    a.data[p]=27;a.data[p+1]=40;a.data[p+2]=66;a.data[p+3]=Math.round(255*m);
+    const dark=edge>0;const tone=dark?[112,104,87]:[206,194,169];b.data[p]=tone[0];b.data[p+1]=tone[1];b.data[p+2]=tone[2];
+    b.data[p+3]=Math.round(255*clamp(.23*m+.71*Math.abs(edge)));
+  }
+  ic.putImageData(a,0,0);rc.putImageData(b,0,0);ready=true;requestAnimationFrame(tick);
+};
+photo.onerror=()=>{document.querySelector('#stage-description').textContent='The original print image could not be loaded.';running=false;toggle.disabled=true;};
+photo.src='assets/fish-print-block.webp';
+function artwork(img,{mirror=false,alpha=1,reveal=1,dy=0}={}){
+  if(alpha<=0||reveal<=0||!img)return;
+  ctx.save();ctx.globalAlpha=clamp(alpha);ctx.translate(X,Y+dy);ctx.beginPath();ctx.rect(0,0,FW*clamp(reveal),FH);ctx.clip();
+  if(mirror){ctx.translate(FW,0);ctx.scale(-1,1)}ctx.drawImage(img,0,0);ctx.restore();
+}
+function line(points,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(...points[0]);for(const point of points.slice(1))ctx.lineTo(...point);ctx.stroke()}
+function gouge(x,y,angle,alpha){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;
+  line([[0,0],[12,-14],[28,-42]],'#858e91',5);line([[5,-4],[13,-15],[28,-42]],'#d4d9d6',2);
+  line([[28,-42],[62,-96]],'#715745',16);line([[31,-46],[59,-89]],'#ac8365',5);line([[0,0],[4,1]],'#696d6a',2);ctx.restore();
+}
+function roller(x,alpha){
+  ctx.save();ctx.translate(x,Y+FH*.48);ctx.globalAlpha=alpha;ctx.lineCap='round';
+  line([[0,-FH*.44],[25,-FH*.44],[25,-FH*.59],[54,-FH*.7]],'#929b9c',5);
+  line([[54,-FH*.7],[79,-FH*.81]],'#80604b',13);
+  const g=ctx.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#162438');g.addColorStop(.5,'#4c5b70');g.addColorStop(1,'#182639');
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-11,-FH*.47,22,FH*.94,7);ctx.fill();ctx.restore();
+}
+function shavings(x,y,t,alpha){
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#aaa18e';ctx.lineWidth=1.5;ctx.lineCap='round';
+  for(let k=0;k<7;k++){const q=(t*1.6+k*.22)%1,xx=x-8-q*(15+k*3),yy=y+Math.sin(k*2.3)*10+q*24;ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx-8,yy-9,xx-14,yy+2);ctx.stroke()}ctx.restore();
+}
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  if(t<starts[1]){
+    const p=clamp(t/4.1),r=ease(p);
+    artwork(relief,{mirror:true,alpha:.24});artwork(relief,{mirror:true,alpha:1,reveal:r});
+    const xx=X+FW*r, yy=Y+FH*(.49+.12*Math.sin(r*18)+.07*Math.sin(r*35));
+    const a=ease(t/.35)*(1-ease((t-4.05)/.55));shavings(xx,yy,t,.65*a);gouge(xx,yy,.18*Math.sin(r*14),a);
+  }else if(t<starts[2]){
+    const p=(t-starts[1])/(starts[2]-starts[1]),r=ease(p/.82);
+    artwork(relief,{mirror:true});artwork(ink,{mirror:true,reveal:r});roller(X+FW*r,ease(p/.13)*(1-ease((p-.82)/.18)));
+  }else{
+    const p=(t-starts[2])/(total-starts[2]),lower=ease(p/.23),lift=ease((p-.38)/.38);
+    if(p<.36){
+      artwork(ink,{mirror:true,alpha:1,dy:-16*(1-lower)});
+      ctx.save();ctx.globalAlpha=.18*lower;ctx.strokeStyle='#68727a';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(X-15,Y-12,FW+30,FH+24,8);ctx.stroke();ctx.restore();
+    }else{
+      artwork(ink,{alpha:ease((p-.36)/.38)});
+      artwork(ink,{mirror:true,alpha:.38*(1-lift),dy:-36*lift});
+      ctx.save();ctx.globalAlpha=.16*(1-lift);ctx.strokeStyle='#68727a';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(X-15,Y-12-36*lift,FW+30,FH+24,8);ctx.stroke();ctx.restore();
+    }
+  }
+}
+function render(){
+  if(!ready)return;draw(elapsed);
+  const i=elapsed<starts[1]?0:elapsed<starts[2]?1:2;
+  if(i!==current){current=i;document.querySelector('#stage-label').textContent=labels[i][0];document.querySelector('#stage-description').textContent=labels[i][1];buttons.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}
+  bar.style.width=(elapsed/total*100)+'%';toggle.textContent=running?'Pause':'Play';
+}
+function tick(now){if(last&&running){elapsed=Math.min(total,elapsed+Math.min((now-last)/1000,.1));if(elapsed>=total)running=false;}last=now;render();requestAnimationFrame(tick)}
+toggle.addEventListener('click',()=>{if(elapsed>=total)elapsed=0;running=!running;render()});
+document.querySelector('#replay').addEventListener('click',()=>{elapsed=0;running=true;render()});
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{elapsed=starts[i]+(running?.1:(starts[i+1]-starts[i])*.82);render()}));
 </script></body></html>
