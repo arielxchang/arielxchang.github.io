@@ -174,6 +174,20 @@ main [data-view="work"] .section-head h2,main [data-view="work"] .work-summary h
 main .creative-gallery h1,main .about h1,main .contact-page h1{font-family:var(--serif);font-weight:400;letter-spacing:.015em}
 @media print{main .resume h2{font-size:19px}}
 
+
+/* Matched photographic crops for relief-print diptychs. */
+.printmaking-pair{margin:40px 0 66px}
+.printmaking-pair .art-process-grid{align-items:start;gap:clamp(14px,3vw,35px)}
+.printmaking-pair .art-process-grid figure{background:transparent;margin:0;padding:0}
+.printmaking-pair .art-process-grid figcaption{padding:10px 0 0}
+.printmaking-pair .print-crop{position:relative;overflow:hidden;aspect-ratio:2/1;width:100%;background:transparent}
+.printmaking-pair .print-crop img{display:block;position:absolute;max-width:none!important;height:auto!important;min-height:0!important;object-fit:unset;transform:translate(-50%,-50%) rotate(-90deg)}
+.printmaking-pair .fish-carve img{width:103.78%;left:53.31%;top:60.4%}
+.printmaking-pair .fish-finish img{width:76.79%;left:48.86%;top:54.64%}
+.printmaking-pair .orchid-crop{aspect-ratio:1/1}
+.printmaking-pair .orchid-crop img{width:137%;transform:translate(-50%,-50%);left:54.75%;top:60.13%}
+.printmaking-pair .orchid-finish img{left:51%;top:45.13%}
+@media(max-width:540px){.printmaking-pair .art-process-grid{grid-template-columns:1fr;gap:24px}.printmaking-pair{margin:36px 0 46px}}
 </style>
 </head>
 <body>
@@ -250,7 +264,7 @@ main .creative-gallery h1,main .about h1,main .contact-page h1{font-family:var(-
 <div class="creative-image print-thumb"><img src="assets/fish-print-block.webp" alt="Dark blue fish linocut impression"></div>
 <div class="creative-label">
 <div>
-<h3>Fish linocut</h3>
+<h3>Linocut prints</h3>
 <p>Traditional art · Relief printing</p></div></div></a>
 <a class="creative-card" href="#orchid">
 <div class="creative-image pendant-thumb"><img src="assets/orchid-cutout.webp" alt="Handmade metal orchid pendant"></div>
@@ -419,7 +433,7 @@ main .creative-gallery h1,main .about h1,main .contact-page h1{font-family:var(-
 <div class="creative-image print-thumb"><img src="assets/fish-print-block.webp" alt="Dark blue fish linocut impression"></div>
 <div class="creative-label">
 <div>
-<h3>Fish linocut</h3>
+<h3>Linocut prints</h3>
 <p>Traditional art · Relief printing</p></div></div></a>
 <a class="creative-card" href="#orchid">
 <div class="creative-image pendant-thumb"><img src="assets/orchid-cutout.webp" alt="Handmade metal orchid pendant"></div>
@@ -478,14 +492,14 @@ main .creative-gallery h1,main .about h1,main .contact-page h1{font-family:var(-
 <div class="art-feature-note">
 <h2>Working with metal</h2>
 <p>I created this orchid-shaped pendant with textured petals and a small central stone. I enjoy exploring how materials and hand-crafted details can express organic forms.</p></div></div>
-<div class="detail-nav"><a href="#art">← Art &amp; code</a><a href="#linocut">Next: Fish linocut →</a></div></section>
+<div class="detail-nav"><a href="#art">← Art &amp; code</a><a href="#linocut">Next: Linocut prints →</a></div></section>
 <section class="view detail art-detail" data-view="linocut" hidden>
 <a href="#art" class="back">← Art &amp; code</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Art / printmaking</p>
-<h1>Fish linocut</h1>
-<p>A relief print exploring the shape of a fish through contrast, line, and texture.</p></div>
+<h1>Linocut prints</h1>
+<p>Relief prints exploring organic forms through contrast, line, and texture.</p></div>
 <dl class="facts">
 <div><dt>Medium</dt><dd>Linocut · ink on paper</dd></div>
 <div><dt>Process</dt><dd>Hand carving &amp; relief printing</dd></div></dl></div>
@@ -495,13 +509,16 @@ main .creative-gallery h1,main .about h1,main .contact-page h1{font-family:var(-
 <div class="art-feature-note">
 <h2>Carving &amp; printing</h2>
 <p>The fish is defined by positive and negative space, with carved lines creating texture and detail. The photographs show the relationship between the carved surface and the reversed image printed onto paper.</p></div></div>
-<div class="art-process">
-<h2>Process &amp; final print</h2>
-<div class="art-process-grid">
-<figure><img src="assets/fish-carving.webp" alt="Fish carving in a pale linoleum surface before printing" loading="lazy">
-<figcaption>Carved image and surface detail.</figcaption></figure>
-<figure><img src="assets/fish-print.webp" alt="A single dark blue fish linocut impression on light paper" loading="lazy">
-<figcaption>Finished ink impression.</figcaption></figure></div></div>
+<section class="art-process printmaking-pair">
+<h2>Fish — carving &amp; print</h2><div class="art-process-grid">
+<figure><div class="print-crop fish-carve"><img src="assets/fish-carving.webp" alt="Fish relief carved into pale linoleum, facing left" loading="lazy"></div><figcaption>Carved linoleum block</figcaption></figure>
+<figure><div class="print-crop fish-finish"><img src="assets/fish-print.webp" alt="Finished dark blue fish impression facing right" loading="lazy"></div><figcaption>Finished ink impression</figcaption></figure>
+</div></section>
+<section class="art-process printmaking-pair">
+<h2>Orchid — carving &amp; print</h2><div class="art-process-grid">
+<figure><div class="print-crop orchid-crop"><img src="assets/orchid-linocut-carving.webp" alt="Hand-carved orchid relief with detailed petal lines" loading="lazy"></div><figcaption>Carved linoleum block</figcaption></figure>
+<figure><div class="print-crop orchid-crop orchid-finish"><img src="assets/orchid-linocut-print.webp" alt="Black orchid relief impression on paper" loading="lazy"></div><figcaption>Finished ink impression</figcaption></figure>
+</div></section>
 <div class="detail-nav"><a href="#work">← All work</a></div></section>
 
 <section class="view about" data-view="about" hidden>
