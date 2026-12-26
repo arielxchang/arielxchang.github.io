@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ariel Chang — multidisciplinary engineering student at Purdue University. Projects in mechanical design, CAD, and fabrication.">
 <title>Ariel Chang — Engineering & Design</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/orchid-favicon.png">
@@ -313,18 +314,27 @@ main [data-view="ascii"] .motion-layout{display:block;width:min(100%,290px);marg
 main [data-view="ascii"] .motion-layout video{width:100%;height:auto;max-height:none;aspect-ratio:9/16;background:#fff}
 main [data-view="ascii"] .motion-layout figcaption{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0;text-align:center}
 @media(max-width:650px){main [data-view="ascii"] .ascii-works{gap:18px}main [data-view="ascii"] .motion-layout{width:min(100%,250px)}}
+
+/* Real alpha transparency avoids mismatched paper rectangles in mobile dark-mode browsers. */
+:root{color-scheme:only light}
+.fish-hero .art-frame{background:transparent;isolation:auto;aspect-ratio:1000/403}
+.fish-hero .art-frame img{position:static;display:block;width:100%;height:100%;max-width:none;object-fit:contain;filter:none;mix-blend-mode:normal;clip-path:none;transform-origin:center}
+.creative-image.print-thumb{background:transparent}
+.creative-image.print-thumb img{position:static;display:block;width:93%;height:93%;object-fit:contain;filter:none;mix-blend-mode:normal;clip-path:none}
+.contact-print-frame{background:transparent;mix-blend-mode:normal}
+.contact-print-frame img,.top .orchid-home .contact-print-frame img{position:static;display:block;width:100%;height:100%;object-fit:contain;transform:none;filter:none;mix-blend-mode:normal}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<div class="wrap nav"><a class="brand orchid-home" href="#work" aria-label="Ariel Chang home"><span class="contact-print-frame"><img src="assets/orchid-linocut-print.webp" alt=""></span></a>
+<div class="wrap nav"><a class="brand orchid-home" href="#work" aria-label="Ariel Chang home"><span class="contact-print-frame"><img src="assets/orchid-linocut-transparent.webp" alt=""></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#work" data-nav="work">Work</a><a href="#art" data-nav="art">art &amp; code</a><a href="#about" data-nav="about">Profile</a><a href="#resume" data-nav="resume">Résumé</a></nav></div></header>
 <main class="wrap" id="main">
 <section class="view" data-view="work">
   <div class="hero">
 <figure class="hero-art fish-hero"><a href="#linocut" aria-label="View my fish linocut artwork">
-<div class="art-frame"><img src="assets/fish-print-block.webp" alt="My hand-carved fish linocut print in dark ink"></div></a></figure>
+<div class="art-frame"><img src="assets/fish-linocut-transparent.webp" alt="My hand-carved fish linocut print in dark ink"></div></a></figure>
 <h1>ariel chang</h1>
 <p class="intro">Visual Design Engineering Student</p></div>
   <div class="section-head" id="projects">
@@ -386,7 +396,7 @@ main [data-view="ascii"] .motion-layout figcaption{font-size:12px;line-height:1.
 <div class="section-head">
 <h2 id="art-heading">art &amp; creative coding</h2><a class="text-link" href="#art">View gallery</a></div>
 <div class="creative-grid"><a class="creative-card" href="#linocut">
-<div class="creative-image print-thumb"><img src="assets/fish-print-block.webp" alt="Dark blue fish linocut impression"></div>
+<div class="creative-image print-thumb"><img src="assets/fish-linocut-transparent.webp" alt="Dark blue fish linocut impression"></div>
 <div class="creative-label">
 <div>
 <h3>Linocut prints</h3>
@@ -554,7 +564,7 @@ main [data-view="ascii"] .motion-layout figcaption{font-size:12px;line-height:1.
 <h1>art &amp; code</h1>
 <p>Printmaking, metalwork, and experiments with text and motion.</p></div></div>
 <div class="creative-grid"><a class="creative-card" href="#linocut">
-<div class="creative-image print-thumb"><img src="assets/fish-print-block.webp" alt="Dark blue fish linocut impression"></div>
+<div class="creative-image print-thumb"><img src="assets/fish-linocut-transparent.webp" alt="Dark blue fish linocut impression"></div>
 <div class="creative-label">
 <div>
 <h3>Linocut prints</h3>
@@ -665,7 +675,7 @@ main [data-view="ascii"] .motion-layout figcaption{font-size:12px;line-height:1.
 </div></div>
 <!-- CONTACT: update your LinkedIn URL here; email address is configured in the script at the bottom. -->
 <section class="about-contact" id="contact" aria-label="Contact information">
-  <figure class="contact-orchid"><a href="#linocut" aria-label="View my orchid linocut"><div class="contact-print-frame"><img src="assets/orchid-linocut-print.webp" alt="My hand-printed black orchid linocut" loading="lazy"></div></a></figure>
+  <figure class="contact-orchid"><a href="#linocut" aria-label="View my orchid linocut"><div class="contact-print-frame"><img src="assets/orchid-linocut-transparent.webp" alt="My hand-printed black orchid linocut" loading="lazy"></div></a></figure>
   
   <div class="contact-copy">
   <h2 class="contact-label">Contact</h2>
