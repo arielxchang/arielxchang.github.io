@@ -411,9 +411,26 @@ main [data-view="work"] .single-drawing .drawing-view img{position:static;width:
 /* A quiet but easy-to-find link after the curated homepage artwork. */
 main .home-art .creative-grid{margin-bottom:12px}
 main .home-art .gallery-action{display:flex;justify-content:center;align-items:center;margin:0 0 34px}
-main .home-art .gallery-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;font-size:13px;letter-spacing:.09em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-main .home-art .gallery-link:hover{opacity:.7;text-underline-offset:6px}
+main .home-art .gallery-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;font-size:13px;letter-spacing:.09em;text-decoration:none}
+main .home-art .gallery-link:hover{opacity:.7;text-decoration:none}
 @media(max-width:650px){main .home-art .gallery-action{margin:0 0 22px}}
+
+/* Use a subtle fade for hover feedback rather than adding underlines. */
+a:hover{text-decoration:none}
+main .button:hover,main .button.light:hover,main .text-link:hover,main .back:hover,
+main .detail-nav a:hover,main .project-ref:hover,main .resume-contact a:hover,
+main .experience-summary a:hover,.footer a:hover,.footer-links a:hover{
+  text-decoration:none;opacity:.7
+}
+.top .navlinks a:hover,.top .navlinks .contact-link:hover{
+  text-decoration:none;border-bottom-color:transparent;opacity:.7
+}
+.top .navlinks a[aria-current=page]:hover{border-bottom-color:var(--ink)}
+main .project-card:hover .project-title h3,main .creative-card:hover h3{
+  text-decoration:none;opacity:.7
+}
+main .work-summary .button.light:hover{border-bottom-color:transparent}
+main .home-art .gallery-link:hover{text-decoration:none}
 </style>
 </head>
 <body>
