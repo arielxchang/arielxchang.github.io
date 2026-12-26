@@ -97,7 +97,7 @@ body{font-size:16px}.brand{font-size:23px;letter-spacing:.025em}.navlinks{font-s
 [data-view="work"] .project-title h3{font-size:clamp(26px,3vw,38px);max-width:none;margin:0}
 [data-view="work"] .project-info .meta{margin:0;line-height:1.5}
 .jig-render img{filter:grayscale(1) contrast(1.12)}
-.cad-figure .jig-render{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f3f5f6,#dce0e3);padding:7%}
+.cad-figure .jig-render{aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;background:transparent;padding:7%}
 .cad-figure .jig-render img{display:block;position:static;width:100%;height:100%;max-height:580px;object-fit:contain}
 .fabrication-detail{max-width:625px}
 .fabrication-detail .mechanism-crop{aspect-ratio:100/115;overflow:hidden;background:#eeede7}
@@ -466,6 +466,9 @@ main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 
 /* Slight additional weight for the signature name without a heavy display bold. */
 main [data-view="work"] .hero h1{font-weight:500;-webkit-text-stroke:.2px currentColor}
+
+/* The jig uses the same unframed transparent treatment as the other cutouts. */
+main [data-view="work"] .project-picture.jig-picture,main [data-view="work"] .jig-picture .jig-render,main [data-view="work"] .jig-picture img,main [data-view="alignment-jig"] .jig-render,main [data-view="alignment-jig"] .jig-render img{background:transparent!important;box-shadow:none!important;border:0!important}
 </style>
 </head>
 <body>
@@ -494,8 +497,8 @@ main [data-view="work"] .hero h1{font-weight:500;-webkit-text-stroke:.2px curren
 <p class="meta">Robotics, mechanical design, Python</p></div></a>
 
 <a class="project-card" href="#alignment-jig">
-<div class="project-picture">
-<div class="project-image cad-cutout clean-cover jig-render"><img src="assets/jig-material-efficient.svg" alt="CAD-style illustration of the material-efficient alignment jig"></div></div>
+<div class="project-picture jig-picture">
+<div class="project-image cad-cutout clean-cover jig-render"><img src="assets/jig-transparent.svg" alt="CAD-style illustration of the material-efficient alignment jig"></div></div>
 <div class="project-info">
 <p class="project-year">Manufacturing engineering internship, 2026</p>
 <div class="project-title">
@@ -570,7 +573,7 @@ main [data-view="work"] .hero h1{font-weight:500;-webkit-text-stroke:.2px curren
 <div><dt>Role</dt><dd>Mechanical / manufacturing engineering intern</dd></div>
 <div><dt>Software</dt><dd>Autodesk Inventor</dd></div><div><dt>Focus</dt><dd>Assembly and fabrication</dd></div></dl></div>
 <figure class="cad-figure">
-<div class="jig-render"><img src="assets/jig-material-efficient.svg" alt="Isometric illustration of a slimmer sheet-metal alignment jig with folded locator tabs"></div>
+<div class="jig-render"><img src="assets/jig-transparent.svg" alt="Isometric illustration of a slimmer sheet-metal alignment jig with folded locator tabs"></div>
 <figcaption>Material-saving jig concept — CAD-style reconstruction.</figcaption></figure>
 <div class="detail-body">
 <h2>Design for the workshop</h2>
