@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ariel Chang — multidisciplinary engineering student at Purdue University. Projects in mechanical design, CAD, and fabrication.">
 <title>Ariel Chang — Engineering & Design</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/orchid-favicon.png">
 <style>
 :root{--ink:#272d2a;--muted:#5c665e;--paper:#f7f7f2;--line:#d6d9d1;--accent:#31564a;--white:#fff;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{width:min(1250px,calc(100% - 96px));margin:auto}.skip{position:fixed;left:24px;top:-100px;background:white;padding:12px;z-index:99}.skip:focus{top:12px}.top{border-bottom:1px solid var(--line);background:var(--paper)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;gap:13px;align-items:center;font-weight:700;font-size:19px;letter-spacing:-.5px}.monogram{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:-1px}.navlinks{display:flex;flex-wrap:wrap;gap:30px;font-size:13px;align-items:center}.navlinks a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}.contact-link{border:1px solid var(--line);padding:8px 14px;border-radius:2px}.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.4fr .8fr;gap:70px;align-items:end;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 15px}.hero h1{font-family:var(--serif);font-size:clamp(56px,7.8vw,114px);font-weight:400;letter-spacing:-.075em;line-height:.92;margin:0 0 12px}.hero h1 em{font-weight:400;color:var(--accent)}.hero-copy{padding-bottom:3px}.hero-copy p{font-size:17px;max-width:420px;margin:0 0 23px;color:var(--muted)}.button{display:inline-flex;align-items:center;gap:22px;background:var(--accent);color:#fff;padding:10px 17px;font-size:13px;border:1px solid var(--accent);border-radius:2px;font-weight:600}.button.light{background:transparent;color:var(--accent)}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:35px 0 20px}.section-head h2{font-size:29px;font-family:var(--serif);font-weight:400;letter-spacing:-.035em;margin:0}.section-head span{font-size:12px;color:var(--muted)}.projects{display:grid;grid-template-columns:1fr 1fr;gap:35px 30px;padding-bottom:65px}.project-card{display:block}.project-image{height:330px;background:#fff;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative}.project-image img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}.project-card:hover img{transform:scale(1.035)}.project-image.toy img{object-fit:cover;object-position:50% 79%}.project-image.carnival img{object-fit:cover;object-position:50% 56%}.project-image.drawing{padding:16px}.project-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0 3px}.project-title h3{font-weight:500;font-size:20px;margin:0;letter-spacing:-.03em}.arrow{font-size:24px;font-weight:400;color:var(--accent)}.meta{font-size:12px;color:var(--muted);margin:0}.work-summary{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding:44px 0 60px}.work-summary h2{font:400 40px/1.1 var(--serif);letter-spacing:-.035em;margin:0}.work-summary p{margin:0 0 16px;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:37px 0 44px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer strong{font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:-1px}.footer a{font-size:14px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}.footer small{color:var(--muted);display:block;margin-top:4px}
@@ -294,6 +295,24 @@ main .about-contact .contact-orchid{grid-column:1;grid-row:1;width:100%;margin:0
 main .about-contact .contact-copy{grid-column:2;grid-row:1;max-width:none;margin:0}
 main .about-contact .contact-actions{justify-content:flex-start;gap:18px 24px}
 @media(max-width:650px){.top .orchid-home{width:46px;height:46px}main .about-contact{grid-template-columns:86px minmax(0,1fr);gap:16px}main .about-contact .contact-actions{gap:10px 18px;justify-content:flex-start}}
+
+/* Compact gallery spacing and a portrait video with its caption directly below. */
+main [data-view="ascii"] .detail-intro{margin-bottom:24px}
+main [data-view="ascii"] .ascii-process{margin:0 auto 20px}
+main [data-view="ascii"] .ascii-works{max-width:900px;margin:0 auto 28px;gap:20px}
+main [data-view="ascii"] .ascii-image-frame{display:block;position:relative;width:100%;overflow:hidden;mix-blend-mode:multiply}
+main [data-view="ascii"] .ascii-image-frame img{position:absolute;display:block;max-width:none;height:auto;left:50%;top:50%;transform:translate(-50%,-50%)}
+main [data-view="ascii"] .ascii-fish-frame{aspect-ratio:576/264}
+main [data-view="ascii"] .ascii-fish-frame img{width:104.17%}
+main [data-view="ascii"] .ascii-horse-frame{aspect-ratio:550/302}
+main [data-view="ascii"] .ascii-horse-frame img{width:109.09%;top:50.2%}
+main [data-view="ascii"] .ascii-works figcaption{margin:6px 0 0;line-height:1.4}
+main [data-view="ascii"] .ascii-animation{margin:32px auto 28px;max-width:900px}
+main [data-view="ascii"] .ascii-animation>h2{margin:0 0 14px}
+main [data-view="ascii"] .motion-layout{display:block;width:min(100%,290px);margin:0 auto}
+main [data-view="ascii"] .motion-layout video{width:100%;height:auto;max-height:none;aspect-ratio:9/16;background:#fff}
+main [data-view="ascii"] .motion-layout figcaption{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0;text-align:center}
+@media(max-width:650px){main [data-view="ascii"] .ascii-works{gap:18px}main [data-view="ascii"] .motion-layout{width:min(100%,250px)}}
 </style>
 </head>
 <body>
@@ -568,17 +587,16 @@ main .about-contact .contact-actions{justify-content:flex-start;gap:18px 24px}
 <p>I wrote an image-to-ASCII conversion program that transforms visual information into a composition made entirely of text characters. By using characters with different visual densities, the resulting image preserves recognizable shapes and tonal contrast while taking on a new texture.</p>
 <p>I experimented with this technique through still images and motion as a way of combining programming with visual art.</p></div></div>
 <div class="ascii-works">
-<figure><a href="assets/ascii-fish.webp" target="_blank" rel="noopener"><img src="assets/ascii-fish.webp" alt="School of fish formed from densely arranged ASCII characters"></a>
-<figcaption>Fish study. Select the image for a closer look at the characters.</figcaption></figure>
-<figure><a href="assets/ascii-study.webp" target="_blank" rel="noopener"><img src="assets/ascii-study.webp" alt="Another monochrome ASCII image with varying character density"></a>
+<figure><a class="ascii-image-frame ascii-fish-frame" href="assets/ascii-fish.webp" target="_blank" rel="noopener"><img src="assets/ascii-fish.webp" alt="School of fish formed from densely arranged ASCII characters"></a>
+<figcaption>Fish study.</figcaption></figure>
+<figure><a class="ascii-image-frame ascii-horse-frame" href="assets/ascii-study.webp" target="_blank" rel="noopener"><img src="assets/ascii-study.webp" alt="Horses rendered in ASCII characters"></a>
 <figcaption>Horse study.</figcaption></figure></div>
 <section class="ascii-animation">
 <h2>ASCII in stop motion</h2>
-<p>A moving image constructed from text charact</p>
-<div class="motion-layout"><video controls playsinline preload="metadata" poster="assets/ascii-horse-poster.webp" aria-label="ASCII horse animation"><source src="assets/ascii-horse.mp4" type="video/mp4"><a href="assets/ascii-horse.mp4">Open animation</a></video>
-<div>
-<h2>Symbols as images</h2>
-<p>A stop motion study of rhythm, contrast, and movement in a limited visual vocabulary.</p></div></div></section>
+<figure class="motion-layout">
+<video controls playsinline preload="metadata" poster="assets/ascii-horse-poster.webp" aria-label="ASCII horse stop-motion animation"><source src="assets/ascii-horse.mp4" type="video/mp4"><a href="assets/ascii-horse.mp4">Open animation</a></video>
+<figcaption>A stop-motion study of rhythm, contrast, and movement using ASCII characters.</figcaption>
+</figure></section>
 <div class="detail-nav"><a href="#art">art &amp; code</a><a href="#orchid">Next: Orchid pendant</a></div></section>
 
 <section class="view detail art-detail orchid-detail" data-view="orchid" hidden><a href="#art" class="back">art &amp; code</a>
