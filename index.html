@@ -266,6 +266,22 @@ main [data-view="robot"] .robot-chassis img{top:62.4%}
 
 main [data-view="robot"] .robot-overview{width:min(100%,700px);margin:0 auto}
 main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* Present the three views from the original toy-truck collage as separate photographs. */
+main [data-view="toy-trucks"] .truck-result{max-width:610px;margin:25px auto 20px}
+main [data-view="toy-trucks"] .truck-process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,30px);max-width:850px;margin:28px auto 42px}
+main [data-view="toy-trucks"] .truck-process figure{margin:0;min-width:0}
+main [data-view="toy-trucks"] .truck-crop{position:relative;width:100%;overflow:hidden}
+main [data-view="toy-trucks"] .truck-crop img{position:absolute;display:block;height:auto;max-width:none;transform:translate(-50%,-50%);object-fit:unset}
+main [data-view="toy-trucks"] .truck-finished{aspect-ratio:367/349}
+main [data-view="toy-trucks"] .truck-finished img{width:136.24%;left:50%;top:16.33%}
+main [data-view="toy-trucks"] .truck-cad,main [data-view="toy-trucks"] .truck-unpainted{aspect-ratio:6/5;mix-blend-mode:multiply}
+main [data-view="toy-trucks"] .truck-cad img,main [data-view="toy-trucks"] .truck-unpainted img{width:208.33%;top:141%}
+main [data-view="toy-trucks"] .truck-cad img{left:100%}
+main [data-view="toy-trucks"] .truck-unpainted img{left:-2.08%}
+main [data-view="toy-trucks"] .truck-result figcaption,main [data-view="toy-trucks"] .truck-process figcaption{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
+main [data-view="carnival"] .fabrication-detail{max-width:455px}
+@media(max-width:540px){main [data-view="toy-trucks"] .truck-process{gap:12px}}
 </style>
 </head>
 <body>
@@ -398,7 +414,7 @@ main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:au
 <p>Working with my Honors First-Year Engineering team, I helped design, build, and program an autonomous Raspberry Pi robot for terrain navigation and cargo delivery. The robot used Python, sensor feedback, and mapping to complete its tasks.</p>
 <p>My primary focus was mechanical design: developing the chassis and cargo drop-off mechanism, designing the wheel configuration, and planning motor placement. I also contributed to the Python programming and collaborated with my teammates to integrate the mechanical components, electronics, and control system.</p></div></div>
 <section class="robot-gallery">
-<h2>Prototype in detail</h2>
+
 <div class="robot-gallery-grid">
 <figure><div class="robot-photo robot-linkage"><img src="assets/robot-linkage.webp" alt="Close-up of the robot linkage, front wheel and mounted cylindrical component" loading="lazy"></div>
 <figcaption>Cargo drop-off mechanism and front linkage.</figcaption></figure>
@@ -412,19 +428,21 @@ main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:au
 <div>
 <p class="eyebrow">Product design / fabrication</p>
 <h1>Wooden toy trucks</h1>
-<p>A hands-on project translating a digital model into wooden front-end loader toys for Toys for Tots.</p></div>
+<p>A hands-on design and fabrication project making wooden front-end loader toys for children through Toys for Tots during the holiday season.</p></div>
 <dl class="facts">
 <div><dt>Year</dt><dd>2024</dd></div>
 <div><dt>Context</dt><dd>Blue Valley CAPS</dd></div>
 <div><dt>Tools</dt><dd>Fusion 360, CNC, woodworking</dd></div></dl></div>
-<figure class="media photo"><img src="assets/toy-truck.webp" alt="CAD model, unfinished wooden loader and a row of completed blue loaders"></figure>
-<p class="caption">From CAD model to unfinished prototype to completed painted toys.</p>
+<figure class="truck-result"><div class="truck-crop truck-finished"><img src="assets/toy-truck.webp" alt="Completed wooden front-end loader toys painted light blue and dark blue"></div><figcaption>Finished toy trucks ready for holiday donation.</figcaption></figure>
 <div class="detail-body">
 <h2>Design & fabrication</h2>
 <div>
-<p>I designed and fabricated wooden toy trucks using Fusion 360, CNC machining, a drill press, and a table saw. The supplied images show the relationship between the digital model, the wooden construction, and the finished product.</p>
-<p>Working on a real, physical object connected my interest in CAD to practical fabrication and assembly.</p></div></div>
-<div class="detail-nav"><a href="#robot">Raspberry Pi robot</a><a href="#carnival">Next: Carnival games</a></div></section>
+<p>I designed and fabricated wooden toy trucks using Fusion 360, CNC machining, a drill press, and a table saw. I modeled the front-end loader and used woodworking tools to turn the design into a physical toy.</p>
+<p>The trucks were made for Toys for Tots to be donated to children during the holiday season. I took the project from the CAD design through wood fabrication and assembly, with the goal of creating a finished toy that children could enjoy.</p></div></div>
+<div class="truck-process">
+<figure><div class="truck-crop truck-cad"><img src="assets/toy-truck.webp" alt="Fusion 360 CAD model of the wooden front-end loader" loading="lazy"></div><figcaption>CAD model</figcaption></figure>
+<figure><div class="truck-crop truck-unpainted"><img src="assets/toy-truck.webp" alt="Assembled wooden toy loader before painting" loading="lazy"></div><figcaption>Wooden prototype before paint</figcaption></figure>
+</div><div class="detail-nav"><a href="#robot">Raspberry Pi robot</a><a href="#carnival">Next: Carnival games</a></div></section>
 <section class="view detail" data-view="carnival" hidden>
 <a href="#work" class="back">Work</a>
 <div class="detail-intro">
@@ -458,7 +476,7 @@ main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:au
 <div>
 <p class="eyebrow">Engineering graphics / technical documentation</p>
 <h1>ME 164<br>Engineering graphics</h1>
-<p>A team coursework project bringing mechanical concepts into clear engineering documentation. The two supplied drawings show assembly relationships, dimensions, tolerances and material specifications.</p></div>
+<p>For this ME 164 team project, we designed a boat intended to propel itself forward using an air engine and documented the design with engineering drawings.</p></div>
 <dl class="facts">
 <div><dt>Date</dt><dd>December 2025</dd></div>
 <div><dt>Course</dt><dd>Purdue ME 164</dd></div>
@@ -474,10 +492,10 @@ main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:au
 <figure class="media drawing-view boat-view"><img src="assets/boat.png" alt="Full boat drawing with orthographic views, datum references and dimensional and geometric tolerances"></figure>
 <p class="caption">Boat drawing by Ariel Chang · Download the original PDF below.</p><a class="button light" href="assets/boat.pdf" download="boat.pdf">Download boat drawing</a></div>
 <div class="detail-body">
-<h2>Technical communication</h2>
+<h2>Team design &amp; GD&amp;T</h2>
 <div>
-<p>These drawings demonstrate how engineering graphics can communicate both component relationships and manufacturing requirements. The air engine drawing documents an assembly, while the boat sheet uses multiple views and tolerance specifications to describe geometry precisely.</p>
-<p>Both drawings belong to the same ME 164 coursework project. They are presented as technical documentation, not as evidence of a manufactured or tested system.</p></div></div>
+<p>I worked with my teammates to develop the design of an air-engine-powered boat, with the goal of forward propulsion. I created the engine assembly drawing and the boat technical drawing as part of the project.</p>
+<p>I learned how to apply geometric dimensioning and tolerancing (GD&amp;T), including datum references and geometric tolerances, and used these techniques alongside dimensions and annotations in the boat drawing.</p></div></div>
 <div class="detail-nav"><a href="#carnival">Carnival games</a><a href="#wheel-rim">Next: Wheel rim design</a></div></section>
 
 <section class="view detail" data-view="wheel-rim" hidden><a href="#work" class="back">Work</a>
@@ -485,18 +503,18 @@ main [data-view="robot"] .robot-overview+.caption{max-width:700px;margin-left:au
 <div>
 <p class="eyebrow">Engineering graphics / CAD modeling</p>
 <h1>Wheel rim design</h1>
-<p>I designed this multi-spoke wheel rim in Siemens NX for my ME 164 coursework in 2025, exploring the geometry through complete and sectional views.</p></div>
+<p>I designed a multi-spoke wheel rim in Siemens NX for my ME 164 coursework in 2025, balancing the required dimensions with a visually appealing design.</p></div>
 <dl class="facts">
 <div><dt>Course</dt><dd>Purdue ME 164 · 2025</dd></div>
 <div><dt>Software</dt><dd>Siemens NX</dd></div>
-<div><dt>Focus</dt><dd>3D modeling &amp; section views</dd></div></dl></div>
+<div><dt>Focus</dt><dd>Form, dimensional requirements &amp; CAD modeling</dd></div></dl></div>
 <figure class="cad-figure">
 <div class="rim-viewport"><img src="assets/wheel-rim.webp" alt="Full silver-colored multi-spoke wheel rim in the center, with two sectional views showing the internal profile on either side"></div>
 <figcaption>Complete rim model and two section views.</figcaption></figure>
 <div class="detail-body">
 <h2>Exploring form and geometry</h2>
 <div>
-<p>The full model shows the relationship between the spokes, hub and outer rim, while the cutaway views reveal the cross-sectional profile. This project is presented as a CAD modeling study rather than a tested or manufactured component.</p></div></div>
+<p>My goal was to create an aesthetically pleasing wheel within the dimensional requirements of the assignment. I developed the spoke pattern, hub, and rim geometry in Siemens NX, paying attention to proportion, symmetry, and the overall visual form. The section views show the internal profile of the model.</p></div></div>
 <div class="detail-nav"><a href="#me164">Engineering graphics</a><a href="#alignment-jig">Next: Alignment jig</a></div></section>
 <section class="view detail creative-gallery" data-view="art" hidden><a href="#work" class="back">Home</a>
 <div class="detail-intro">
