@@ -407,6 +407,13 @@ main [data-view="work"] .single-drawing .drawing-view img{position:static;width:
   .object-feature{margin:20px auto 30px}
 }
 @media(max-width:360px){.top .nav{width:calc(100% - 24px);gap:17px}.top .orchid-home{flex-basis:34px;width:34px;height:34px}.top .navlinks{font-size:10.5px;gap:7px;letter-spacing:.015em}}
+
+/* A quiet but easy-to-find link after the curated homepage artwork. */
+main .home-art .creative-grid{margin-bottom:12px}
+main .home-art .gallery-action{display:flex;justify-content:center;align-items:center;margin:0 0 34px}
+main .home-art .gallery-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;font-size:13px;letter-spacing:.09em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+main .home-art .gallery-link:hover{opacity:.7;text-underline-offset:6px}
+@media(max-width:650px){main .home-art .gallery-action{margin:0 0 22px}}
 </style>
 </head>
 <body>
@@ -477,7 +484,7 @@ main [data-view="work"] .single-drawing .drawing-view img{position:static;width:
 </div>
 <section class="home-art" aria-labelledby="art-heading">
 <div class="section-head">
-<h2 id="art-heading">art &amp; creative coding</h2><a class="text-link" href="#art">View gallery</a></div>
+<h2 id="art-heading">art &amp; creative coding</h2></div>
 <div class="creative-grid"><a class="creative-card" href="#linocut">
 <div class="creative-image print-thumb"><img src="assets/fish-linocut-transparent.webp" alt="Dark blue fish linocut impression"></div>
 <div class="creative-label">
@@ -496,7 +503,8 @@ main [data-view="work"] .single-drawing .drawing-view img{position:static;width:
 <div>
 <h3>ASCII studies</h3>
 <p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div></div></a>
-</div></section>
+</div><div class="gallery-action"><a class="text-link gallery-link" href="#art">View gallery</a></div>
+</section>
   
 </section>
 <section class="view detail internship-jig" data-view="alignment-jig" hidden><a href="#work" class="back">Work</a>
