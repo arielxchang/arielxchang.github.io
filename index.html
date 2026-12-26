@@ -431,6 +431,18 @@ main .project-card:hover .project-title h3,main .creative-card:hover h3{
 }
 main .work-summary .button.light:hover{border-bottom-color:transparent}
 main .home-art .gallery-link:hover{text-decoration:none}
+
+/* DM Sans label typography and a weight-only active navigation indicator. */
+main [data-view="work"] .project-title h3,main .creative-label h3{
+  font-family:var(--sans);font-weight:400;letter-spacing:.10em
+}
+.top .navlinks a,.top .navlinks a:hover,.top .navlinks a[aria-current="page"],.top .navlinks a[aria-current="page"]:hover{
+  border-bottom:0;text-decoration:none
+}
+.top .navlinks a[aria-current="page"]{font-weight:700;opacity:1}
+@media(max-width:650px){
+  main [data-view="work"] .project-title h3,main .creative-label h3{letter-spacing:.075em}
+}
 </style>
 </head>
 <body>
