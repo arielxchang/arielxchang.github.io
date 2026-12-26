@@ -252,6 +252,17 @@ main .about-contact #email-address{margin:12px 0 0;overflow-wrap:anywhere}
 main .about-contact #contact-email{text-decoration:underline;text-underline-offset:3px}
 main .about-contact #reveal-email{font:400 12px/1.5 var(--sans);letter-spacing:.065em;text-transform:uppercase}
 
+
+/* Close crops preserve the original photos while directing attention to the prototype. */
+main [data-view="robot"] .robot-photo{position:relative;display:block;overflow:hidden;width:100%;padding:0;aspect-ratio:4/3}
+main [data-view="robot"] .robot-photo img{position:absolute;display:block;width:100%;max-width:none;height:auto;max-height:none;object-fit:unset;left:50%;top:50%;transform:translate(-50%,-50%)}
+main [data-view="robot"] .robot-overview img{width:114.44%;left:53.7%;top:50%}
+main [data-view="robot"] .robot-gallery-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(14px,2.5vw,28px)}
+main [data-view="robot"] .robot-linkage{aspect-ratio:1}
+main [data-view="robot"] .robot-linkage img{top:39.33%}
+main [data-view="robot"] .robot-chassis{aspect-ratio:1.65}
+main [data-view="robot"] .robot-chassis img{top:62.4%}
+@media(max-width:650px){main [data-view="robot"] .robot-gallery-grid{grid-template-columns:1fr;gap:24px}}
 </style>
 </head>
 <body>
@@ -375,21 +386,21 @@ main .about-contact #reveal-email{font:400 12px/1.5 var(--sans);letter-spacing:.
 <div><dt>Dates</dt><dd>Aug–Dec 2025</dd></div>
 <div><dt>Context</dt><dd>Purdue Honors FYE</dd></div>
 <div><dt>Tools</dt><dd>Raspberry Pi, Python</dd></div>
-<div><dt>Focus</dt><dd>Sensor feedback &amp; mapping</dd></div></dl></div>
-<figure class="media"><img src="assets/robot-overview.webp" alt="Three-quarter view of the assembled robot with the front sensor, wiring, orange enclosure and articulated linkage"></figure>
+<div><dt>Focus</dt><dd>Chassis, cargo delivery &amp; drivetrain design</dd></div></dl></div>
+<figure class="media robot-photo robot-overview"><img src="assets/robot-overview.webp" alt="Three-quarter view of the assembled robot with the front sensor, wiring, orange enclosure and articulated linkage"></figure>
 <p class="caption">The assembled robot, showing its sensor, chassis and mechanical linkage.</p>
 <div class="detail-body">
 <h2>Designing the system</h2>
 <div>
-<p>I designed, built, and programmed an autonomous Raspberry Pi robot in Python, using sensor feedback and mapping for terrain navigation and delivery tasks.</p>
-<p>The project brought together physical construction and software. The prototype incorporates a wheeled chassis and a front mechanism connected by structural members, with electronics and wiring integrated into the assembly.</p></div></div>
+<p>Working with my Honors First-Year Engineering team, I helped design, build, and program an autonomous Raspberry Pi robot for terrain navigation and cargo delivery. The robot used Python, sensor feedback, and mapping to complete its tasks.</p>
+<p>My primary focus was mechanical design: developing the chassis and cargo drop-off mechanism, designing the wheel configuration, and planning motor placement. I collaborated with my teammates to integrate these components with the electronics and control system.</p></div></div>
 <section class="robot-gallery">
 <h2>Prototype in detail</h2>
 <div class="robot-gallery-grid">
-<figure><img src="assets/robot-linkage.webp" alt="Close-up of the robot linkage, front wheel and mounted cylindrical component" loading="lazy">
-<figcaption>Front assembly and linkage.</figcaption></figure>
-<figure><img src="assets/robot-chassis.webp" alt="Side detail of the robot chassis, wheels, structural frame and wiring" loading="lazy">
-<figcaption>Wheel arrangement and chassis construction.</figcaption></figure></div></section>
+<figure><div class="robot-photo robot-linkage"><img src="assets/robot-linkage.webp" alt="Close-up of the robot linkage, front wheel and mounted cylindrical component" loading="lazy"></div>
+<figcaption>Cargo drop-off mechanism and front linkage.</figcaption></figure>
+<figure><div class="robot-photo robot-chassis"><img src="assets/robot-chassis.webp" alt="Side detail of the robot chassis, wheels, structural frame and wiring" loading="lazy"></div>
+<figcaption>Wheel arrangement, motor placement and chassis construction.</figcaption></figure></div></section>
 <div class="detail-nav"><a href="#work">All work</a><a href="#toy-trucks">Next: Wooden toy trucks</a></div></section>
 
 <section class="view detail" data-view="toy-trucks" hidden>
