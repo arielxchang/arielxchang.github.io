@@ -453,12 +453,14 @@ main [data-view="work"] .hero .intro{
 /* A softer title card, with the original unpainted wooden prototype as the toy cover. */
 main [data-view="work"] .hero h1{letter-spacing:.065em}
 main [data-view="work"] .hero .intro{font-size:clamp(10.5px,2.4vw,13px);color:#777;font-weight:400}
+/* Original collage: crop x=690 to 1390, y=225 to 785 (1400 × 2000 source).
+   This keeps the entire unpainted prototype inside the consistent 4:3 project tile. */
 main [data-view="work"] .project-image.toy-prototype{
-  position:relative;flex:none;width:84%;height:auto;aspect-ratio:6/5;overflow:hidden;mix-blend-mode:multiply
+  position:relative;flex:none;width:88%;height:auto;aspect-ratio:5/4;overflow:hidden;mix-blend-mode:multiply
 }
 main [data-view="work"] .project-image.toy-prototype img{
-  position:absolute;display:block;width:208.33%;height:auto;max-width:none;max-height:none;
-  padding:0;top:141%;left:-2.08%;transform:translate(-50%,-50%);object-fit:unset
+  position:absolute;display:block;width:200%;height:auto;max-width:none;max-height:none;
+  padding:0;top:-40.1786%;left:-98.5714%;transform:none;object-fit:unset
 }
 main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 </style>
@@ -488,14 +490,14 @@ main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 <h3>Autonomous Raspberry Pi robot</h3></div>
 <p class="meta">Robotics, mechanical design, Python</p></div></a>
 
-<a class="project-card" href="#toy-trucks">
+<a class="project-card" href="#alignment-jig">
 <div class="project-picture">
-<div class="project-image toy-prototype"><img src="assets/toy-truck.webp" alt="Assembled wooden front-end loader prototype before painting"></div></div>
+<div class="project-image cad-cutout clean-cover jig-render"><img src="assets/jig-cutout.webp" alt="Alignment jig CAD model, isolated from the original CAD image"></div></div>
 <div class="project-info">
-<p class="project-year">CAPS, 2024</p>
+<p class="project-year">Manufacturing engineering internship, 2026</p>
 <div class="project-title">
-<h3>Wooden toy trucks</h3></div>
-<p class="meta">Product design, CAD/CAM, fabrication</p></div></a>
+<h3>Custom alignment jig</h3></div>
+<p class="meta">Mechanical design, prototyping, fabrication</p></div></a>
 <a class="project-card" href="#carnival">
 <div class="project-picture">
 <div class="project-image carnival clean-cover"><img src="assets/carnival-cutout.webp" alt="Colorful high striker carnival game"></div></div>
@@ -520,14 +522,14 @@ main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 <div class="project-title">
 <h3>Wheel rim design</h3></div>
 <p class="meta">Siemens NX, 3D modeling, section views</p></div></a>
-<a class="project-card" href="#alignment-jig">
+<a class="project-card" href="#toy-trucks">
 <div class="project-picture">
-<div class="project-image cad-cutout clean-cover jig-render"><img src="assets/jig-cutout.webp" alt="Alignment jig CAD model, isolated from the original CAD image"></div></div>
+<div class="project-image toy-prototype"><img src="assets/toy-truck.webp" alt="Assembled wooden front-end loader prototype before painting"></div></div>
 <div class="project-info">
-<p class="project-year">Manufacturing engineering internship, 2026</p>
+<p class="project-year">CAPS, 2024</p>
 <div class="project-title">
-<h3>Custom alignment jig</h3></div>
-<p class="meta">Mechanical design, prototyping, fabrication</p></div></a>
+<h3>Wooden toy trucks</h3></div>
+<p class="meta">Product design, CAD/CAM, fabrication</p></div></a>
 </div>
 <section class="home-art" aria-labelledby="art-heading">
 <div class="section-head">
