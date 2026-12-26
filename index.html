@@ -449,6 +449,18 @@ main [data-view="work"] .hero .intro{
   font-family:var(--sans);font-weight:400;text-transform:uppercase;
   letter-spacing:.12em;font-size:clamp(11px,2.6vw,15px);line-height:1.65
 }
+
+/* A softer title card, with the original unpainted wooden prototype as the toy cover. */
+main [data-view="work"] .hero h1{letter-spacing:.065em}
+main [data-view="work"] .hero .intro{font-size:clamp(10.5px,2.4vw,13px);color:#777;font-weight:400}
+main [data-view="work"] .project-image.toy-prototype{
+  position:relative;flex:none;width:84%;height:auto;aspect-ratio:6/5;overflow:hidden;mix-blend-mode:multiply
+}
+main [data-view="work"] .project-image.toy-prototype img{
+  position:absolute;display:block;width:208.33%;height:auto;max-width:none;max-height:none;
+  padding:0;top:141%;left:-2.08%;transform:translate(-50%,-50%);object-fit:unset
+}
+main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 </style>
 </head>
 <body>
@@ -471,51 +483,51 @@ main [data-view="work"] .hero .intro{
 <div class="project-picture">
 <div class="project-image robot clean-cover"><img src="assets/robot-cutout.webp" alt="Raspberry Pi robot with an orange electronics enclosure, front sensor, wheeled chassis and articulated linkage"></div></div>
 <div class="project-info">
-<p class="project-year">Purdue University · 2025</p>
+<p class="project-year">Purdue University, 2025</p>
 <div class="project-title">
 <h3>Autonomous Raspberry Pi robot</h3></div>
-<p class="meta">Robotics, mechanical design &amp; Python</p></div></a>
+<p class="meta">Robotics, mechanical design, Python</p></div></a>
 
 <a class="project-card" href="#toy-trucks">
 <div class="project-picture">
-<div class="project-image toy toy-cutout"><img src="assets/toy-truck.webp" alt="CAD model of a wooden toy front-end loader"></div></div>
+<div class="project-image toy-prototype"><img src="assets/toy-truck.webp" alt="Assembled wooden front-end loader prototype before painting"></div></div>
 <div class="project-info">
-<p class="project-year">CAPS · 2024</p>
+<p class="project-year">CAPS, 2024</p>
 <div class="project-title">
 <h3>Wooden toy trucks</h3></div>
-<p class="meta">Product design, CAD/CAM &amp; fabrication</p></div></a>
+<p class="meta">Product design, CAD/CAM, fabrication</p></div></a>
 <a class="project-card" href="#carnival">
 <div class="project-picture">
 <div class="project-image carnival clean-cover"><img src="assets/carnival-cutout.webp" alt="Colorful high striker carnival game"></div></div>
 <div class="project-info">
-<p class="project-year">CAPS · 2025</p>
+<p class="project-year">CAPS, 2025</p>
 <div class="project-title">
 <h3>Strongman carnival game</h3></div>
-<p class="meta">Mechanical design, welding &amp; fabrication</p></div></a>
+<p class="meta">Mechanical design, welding, fabrication</p></div></a>
 <a class="project-card wide" href="#me164">
 <div class="project-picture single-drawing">
 <div class="project-image drawing drawing-view engine-view"><img src="assets/air-engine.png" alt="Annotated isometric air engine assembly drawing with bill of materials"></div></div>
 <div class="project-info">
-<p class="project-year">Purdue University · 2025</p>
+<p class="project-year">Purdue University, 2025</p>
 <div class="project-title">
 <h3>ME 164 — Engineering graphics</h3></div>
-<p class="meta">Assembly documentation, orthographic drawings &amp; GD&amp;T</p></div></a>
+<p class="meta">Assembly documentation, orthographic drawings, GD&amp;T</p></div></a>
 <a class="project-card" href="#wheel-rim">
 <div class="project-picture">
 <div class="project-image cad-cutout clean-cover"><img src="assets/wheel-rim-cutout.webp" alt="Complete metallic multi-spoke wheel rim model, isolated from the original CAD image"></div></div>
 <div class="project-info">
-<p class="project-year">Purdue University · ME 164 · 2025</p>
+<p class="project-year">Purdue University, ME 164, 2025</p>
 <div class="project-title">
 <h3>Wheel rim design</h3></div>
-<p class="meta">Siemens NX · 3D modeling &amp; section views</p></div></a>
+<p class="meta">Siemens NX, 3D modeling, section views</p></div></a>
 <a class="project-card" href="#alignment-jig">
 <div class="project-picture">
 <div class="project-image cad-cutout clean-cover jig-render"><img src="assets/jig-cutout.webp" alt="Alignment jig CAD model, isolated from the original CAD image"></div></div>
 <div class="project-info">
-<p class="project-year">Manufacturing engineering internship · 2026</p>
+<p class="project-year">Manufacturing engineering internship, 2026</p>
 <div class="project-title">
 <h3>Custom alignment jig</h3></div>
-<p class="meta">Mechanical design, prototyping &amp; fabrication</p></div></a>
+<p class="meta">Mechanical design, prototyping, fabrication</p></div></a>
 </div>
 <section class="home-art" aria-labelledby="art-heading">
 <div class="section-head">
@@ -525,19 +537,19 @@ main [data-view="work"] .hero .intro{
 <div class="creative-label">
 <div>
 <h3>Linocut prints</h3>
-<p>Traditional art · Relief printing</p></div></div></a>
+<p>Traditional art, Relief printing</p></div></div></a>
 <a class="creative-card" href="#orchid">
 <div class="creative-image pendant-thumb"><img src="assets/orchid-cutout.webp" alt="Handmade metal orchid pendant"></div>
 <div class="creative-label">
 <div>
 <h3>Orchid pendant</h3>
-<p>Metalwork · Jewelry</p></div></div></a>
+<p>Metalwork, Jewelry</p></div></div></a>
 <a class="creative-card" href="#ascii">
 <div class="creative-image ascii-thumb"><img src="assets/ascii-fish.webp" alt="School of fish rendered as ASCII characters"></div>
 <div class="creative-label">
 <div>
 <h3>ASCII studies</h3>
-<p>Creative coding · Image-to-ASCII conversion &amp; motion</p></div></div></a>
+<p>Creative coding, Image-to-ASCII conversion, motion</p></div></div></a>
 </div><div class="gallery-action"><a class="text-link gallery-link" href="#art">View gallery</a></div>
 </section>
   
@@ -558,7 +570,7 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Design for the workshop</h2>
 <div>
-<p>During my manufacturing engineering internship, I designed, prototyped, and fabricated a custom metal alignment jig for wooden packaging components. I focused on making assembly more repeatable, efficient, and safe for the operator.</p>
+<p>Designed, prototyped, and fabricated a custom metal alignment jig for wooden packaging components during a manufacturing engineering internship, with a focus on making assembly more repeatable, efficient, and safe for the operator.</p>
 <p>The project reinforced the relationship between practical fabrication, mechanical design, and the experience of the person using a tool.</p></div></div>
 <p class="publication-note">This view represents a remodeled version of the alignment jig, shared with permission. Original engineering drawings, dimensions and specifications are not included.</p>
 <div class="detail-nav"><a href="#work">All work</a><a href="#robot">Explore the Raspberry Pi robot</a></div></section>
@@ -579,8 +591,8 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Designing the system</h2>
 <div>
-<p>Working with my Honors First-Year Engineering team, I helped design, build, and program an autonomous Raspberry Pi robot for terrain navigation and cargo delivery. The robot used Python, sensor feedback, and mapping to complete its tasks.</p>
-<p>My primary focus was mechanical design: developing the chassis and cargo drop-off mechanism, designing the wheel configuration, and planning motor placement. I also contributed to the Python programming and collaborated with my teammates to integrate the mechanical components, electronics, and control system.</p></div></div>
+<p>An Honors First-Year Engineering team project involving the design, construction, and programming of an autonomous Raspberry Pi robot for terrain navigation and cargo delivery. The robot used Python, sensor feedback, and mapping to complete its tasks.</p>
+<p>Primary contributions focused on mechanical design, including the chassis, cargo drop-off mechanism, wheel configuration, and motor placement. Additional contributions included Python programming and collaborative integration of the mechanical components, electronics, and control system.</p></div></div>
 <section class="robot-gallery">
 
 <div class="robot-gallery-grid">
@@ -605,8 +617,8 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Design & fabrication</h2>
 <div>
-<p>I designed and fabricated wooden toy trucks using Fusion 360, CNC machining, a drill press, and a table saw. I modeled the front-end loader and used woodworking tools to turn the design into a physical toy.</p>
-<p>The trucks were made for Toys for Tots to be donated to children during the holiday season. I took the project from the CAD design through wood fabrication and assembly, with the goal of creating a finished toy that children could enjoy.</p></div></div>
+<p>Designed and fabricated wooden toy trucks using Fusion 360, CNC machining, a drill press, and a table saw. The front-end loader was modeled digitally and manufactured using woodworking tools.</p>
+<p>The trucks were made for Toys for Tots to be donated to children during the holiday season. Initial CAD models were developed into finished toys through wood fabrication and assembly.</p></div></div>
 <div class="truck-process">
 <figure><div class="truck-crop truck-cad"><img src="assets/toy-truck.webp" alt="Fusion 360 CAD model of the wooden front-end loader" loading="lazy"></div><figcaption>CAD model</figcaption></figure>
 <figure><div class="truck-crop truck-unpainted"><img src="assets/toy-truck.webp" alt="Assembled wooden toy loader before painting" loading="lazy"></div><figcaption>Wooden prototype before paint</figcaption></figure>
@@ -621,7 +633,12 @@ main [data-view="work"] .hero .intro{
 <dl class="facts">
 <div><dt>Year</dt><dd>2025</dd></div>
 <div><dt>Context</dt><dd>Blue Valley CAPS</dd></div>
-<div><dt>Methods</dt><dd>Welding, woodworking, drilling</dd></div></dl></div>
+<div><dt>Methods</dt><dd>MIG welding, metal band saws, metal cutting machines, woodworking, drilling</dd></div></dl></div>
+<section class="fabrication-detail">
+<h2>Welding &amp; fabrication</h2>
+<figure>
+<div class="mechanism-crop"><img src="assets/carnival-welded-mechanism.webp" alt="Close-up of the welded steel lever assembly, square tube supports, axle and rubber strike plate" loading="lazy"></div>
+<figcaption>Welded and fabricated steel striker mechanism before installation.</figcaption></figure></section>
 <div class="carnival-feature">
 <figure><img src="assets/carnival.webp" alt="Completed high striker with painted tower and metal guide in the workshop">
 <figcaption>Completed high striker in the workshop.</figcaption></figure>
@@ -630,13 +647,9 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Building for a community</h2>
 <div>
-<p>I designed and fabricated mechanical carnival games using shop equipment and processes including welding, woodworking and drilling. I also led a student team that produced more than 10 additional games for a local elementary school event.</p>
-<p>I personally welded and manufactured the strongman game’s steel mechanism. The lever pivots on a horizontal axle and transfers the hammer strike to the moving indicator. The workshop close-up shows the welded joints, pivot supports, and rubber strike plate before assembly.</p></div></div>
-<section class="fabrication-detail">
-<h2>Welding &amp; fabrication</h2>
-<figure>
-<div class="mechanism-crop"><img src="assets/carnival-welded-mechanism.webp" alt="Close-up of the welded steel lever assembly, square tube supports, axle and rubber strike plate" loading="lazy"></div>
-<figcaption>The steel mechanism I welded and manufactured, before installation.</figcaption></figure></section>
+<p>Designed and fabricated mechanical carnival games using MIG welding, metal band saws, metal cutting machines, woodworking, and drilling. Led a student team that produced more than 10 additional games for a local elementary school event.</p>
+<p>Personally manufactured the strongman game’s steel mechanism using metal band saws, metal cutting machines, and MIG welding. The lever pivots on a horizontal axle and transfers the hammer strike to the moving indicator. The workshop close-up shows the welded joints, pivot supports, and rubber strike plate before assembly.</p></div></div>
+
 <div class="detail-nav"><a href="#toy-trucks">Wooden toy trucks</a><a href="#me164">Next: Engineering graphics</a></div></section>
 <section class="view detail" data-view="me164" hidden>
 <a href="#work" class="back">Work</a>
@@ -644,7 +657,7 @@ main [data-view="work"] .hero .intro{
 <div>
 <p class="eyebrow">Engineering graphics / technical documentation</p>
 <h1>ME 164<br>Engineering graphics</h1>
-<p>For this ME 164 team project, we designed a boat intended to propel itself forward using an air engine and documented the design with engineering drawings.</p></div>
+<p>An ME 164 team project to design a boat propelled forward by an air engine and document the design with engineering drawings.</p></div>
 <dl class="facts">
 <div><dt>Date</dt><dd>December 2025</dd></div>
 <div><dt>Course</dt><dd>Purdue ME 164</dd></div>
@@ -662,8 +675,8 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Team design &amp; GD&amp;T</h2>
 <div>
-<p>I worked with my teammates to develop the design of an air-engine-powered boat, with the goal of forward propulsion. I created the engine assembly drawing and the boat technical drawing as part of the project.</p>
-<p>I learned how to apply geometric dimensioning and tolerancing (GD&amp;T), including datum references and geometric tolerances, and used these techniques alongside dimensions and annotations in the boat drawing.</p></div></div>
+<p>Collaborated with teammates on the design of an air-engine-powered boat intended for forward propulsion. Individual contributions included the engine assembly drawing and boat technical drawing.</p>
+<p>Developed and applied geometric dimensioning and tolerancing (GD&amp;T) skills, including datum references and geometric tolerances, alongside dimensions and annotations in the boat drawing.</p></div></div>
 <div class="detail-nav"><a href="#carnival">Carnival games</a><a href="#wheel-rim">Next: Wheel rim design</a></div></section>
 
 <section class="view detail" data-view="wheel-rim" hidden><a href="#work" class="back">Work</a>
@@ -671,7 +684,7 @@ main [data-view="work"] .hero .intro{
 <div>
 <p class="eyebrow">Engineering graphics / CAD modeling</p>
 <h1>Wheel rim design</h1>
-<p>I designed a multi-spoke wheel rim in Siemens NX for my ME 164 coursework in 2025, balancing the required dimensions with a visually appealing design.</p></div>
+<p>A multi-spoke wheel rim designed in Siemens NX for ME 164 in 2025, balancing required dimensions with visual form.</p></div>
 <dl class="facts">
 <div><dt>Course</dt><dd>Purdue ME 164 · 2025</dd></div>
 <div><dt>Software</dt><dd>Siemens NX</dd></div>
@@ -682,7 +695,7 @@ main [data-view="work"] .hero .intro{
 <div class="detail-body">
 <h2>Exploring form and geometry</h2>
 <div>
-<p>My goal was to create an aesthetically pleasing wheel within the dimensional requirements of the assignment. I developed the spoke pattern, hub, and rim geometry in Siemens NX, paying attention to proportion, symmetry, and the overall visual form. The section views show the internal profile of the model.</p></div></div>
+<p>The design objective was to create an aesthetically pleasing wheel within the assignment's dimensional requirements. The spoke pattern, hub, and rim geometry were developed in Siemens NX with attention to proportion, symmetry, and overall form. Section views show the model's internal profile.</p></div></div>
 <div class="detail-nav"><a href="#me164">Engineering graphics</a><a href="#alignment-jig">Next: Alignment jig</a></div></section>
 <section class="view detail creative-gallery" data-view="art" hidden><a href="#work" class="back">Home</a>
 <div class="detail-intro">
@@ -723,15 +736,15 @@ main [data-view="work"] .hero .intro{
 <div>
 <p class="eyebrow">Creative coding / digital art</p>
 <h1>ASCII studies</h1>
-<p>I wrote code to convert images into ASCII characters, exploring how text can represent the light, shadow, and forms in a photograph.</p></div>
+<p>A custom image-to-ASCII program exploring how text characters can represent the light, shadow, and forms in a photograph.</p></div>
 <dl class="facts">
 <div><dt>Medium</dt><dd>ASCII imagery &amp; animation</dd></div>
 <div><dt>Focus</dt><dd>Pattern, contrast &amp; representation</dd></div></dl></div>
 <div class="detail-body ascii-process">
 <h2>From image to characters</h2>
 <div>
-<p>I wrote an image-to-ASCII conversion program that transforms visual information into a composition made entirely of text characters. By using characters with different visual densities, the resulting image preserves recognizable shapes and tonal contrast while taking on a new texture.</p>
-<p>I experimented with this technique through still images and motion as a way of combining programming with visual art.</p></div></div>
+<p>Developed an image-to-ASCII conversion program that transforms visual information into a composition made entirely of text characters. Characters with different visual densities preserve recognizable shapes and tonal contrast while creating a new texture.</p>
+<p>The technique was explored through both still images and motion, combining programming with visual art.</p></div></div>
 <div class="ascii-works">
 <figure><a class="ascii-image-frame ascii-fish-frame" href="assets/ascii-fish.webp" target="_blank" rel="noopener"><img src="assets/ascii-fish.webp" alt="School of fish formed from densely arranged ASCII characters"></a>
 <figcaption>Fish study.</figcaption></figure>
@@ -760,7 +773,7 @@ main [data-view="work"] .hero .intro{
 <figcaption>The finished orchid pendant.</figcaption></figure>
 <div class="art-feature-note">
 <h2>Working with metal</h2>
-<p>I created this orchid-shaped pendant with textured petals and a small central stone. I enjoy exploring how materials and hand-crafted details can express organic forms.</p></div></div>
+<p>A handmade orchid-shaped pendant with textured petals and a small central stone, exploring how materials and hand-crafted details can express organic forms.</p></div></div>
 <div class="detail-nav"><a href="#art">art &amp; code</a><a href="#linocut">Next: Linocut prints</a></div></section>
 <section class="view detail art-detail" data-view="coin-pendant" hidden><a href="#art" class="back">art &amp; code</a>
 <div class="detail-intro"><div><h1>Coin pendant</h1><p>A handmade coin pendant exploring layered metals and textured surfaces.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div></dl></div>
@@ -771,7 +784,7 @@ main [data-view="work"] .hero .intro{
 <figure class="object-feature"><img src="assets/woven-dish-cutout.webp" alt="Cream-colored woven ceramic dish with a pink bow"><figcaption>The finished woven ceramic dish.</figcaption></figure>
 <div class="detail-nav"><a href="#art">art &amp; code</a></div></section>
 <section class="view detail art-detail" data-view="ceramic-shakers" hidden><a href="#art" class="back">art &amp; code</a>
-<div class="detail-intro"><div><h1>Sea-inspired salt &amp; pepper shakers</h1><p>I hand-modeled a pair of ceramic salt and pepper shakers inspired by the organic forms of a seashell and starfish. A cream glaze and soft pink glaze bring out their sculpted textures.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand modeling</dd></div></dl></div>
+<div class="detail-intro"><div><h1>Sea-inspired salt &amp; pepper shakers</h1><p>A pair of hand-modeled ceramic salt and pepper shakers inspired by the organic forms of a seashell and starfish. Cream and soft pink glazes bring out their sculpted textures.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand modeling</dd></div></dl></div>
 <figure class="object-feature"><img src="assets/ceramic-shakers-cutout.webp" alt="Hand-modeled glazed ceramic seashell and starfish shakers"><figcaption>Finished seashell and starfish shakers.</figcaption></figure>
 <div class="detail-nav"><a href="#art">art &amp; code</a></div></section>
 <section class="view detail art-detail" data-view="linocut" hidden>
