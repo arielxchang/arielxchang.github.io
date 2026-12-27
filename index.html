@@ -483,7 +483,11 @@ main .art-feature .object-feature{width:100%;min-width:0;margin:0 auto}
 main .art-process-description{max-width:900px;margin:24px auto 36px}
 main .art-process-description p{max-width:720px}
 main .gallery-back{display:inline-flex;align-items:center;min-height:32px;gap:8px}
-main .gallery-back::before{content:"←";font-size:15px;line-height:1}
+main .detail-nav.detail-nav--art{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,24px);align-items:center}
+main .detail-nav--art a[rel="prev"]{justify-self:start;text-align:left}
+main .detail-nav--art a.gallery-return{justify-self:center;text-align:center}
+main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
+@media(max-width:480px){main .detail-nav--art a{font-size:11px;letter-spacing:.04em;overflow-wrap:anywhere}}
 @media(max-width:650px){main .art-process-description{margin:18px auto 26px}}
 </style>
 </head>
@@ -964,7 +968,7 @@ main .gallery-back::before{content:"←";font-size:15px;line-height:1}
 (function(){
   const collections=[
     {grid:'[data-view="work"] .projects',card:'.project-card',href:'#work',label:'All work'},
-    {grid:'[data-view="art"] .creative-grid',card:'.creative-card',href:'#art',label:'Back to gallery'}
+    {grid:'[data-view="art"] .creative-grid',card:'.creative-card',href:'#art',label:'Back to gallery',centerBack:true}
   ];
   function makeLink(project,prefix,rel,collection){
     const a=document.createElement('a');
@@ -993,13 +997,26 @@ main .gallery-back::before{content:"←";font-size:15px;line-height:1}
       });
       const current=new Set(projects.map(project=>project.nav));
       for(const nav of managed){
-        if(!current.has(nav))nav.replaceChildren(makeLink(null,'','',collection));
+        if(!current.has(nav)){nav.classList.remove('detail-nav--art');nav.replaceChildren(makeLink(null,'','',collection));}
       }
       projects.forEach((project,index)=>{
-        project.nav.replaceChildren(
-          makeLink(projects[index-1],'Previous','prev',collection),
-          makeLink(projects[index+1],'Next','next',collection)
-        );
+        const previous=projects[index-1],next=projects[index+1];
+        project.nav.classList.toggle('detail-nav--art',Boolean(collection.centerBack));
+        if(collection.centerBack){
+          const empty=()=>{const span=document.createElement('span');span.setAttribute('aria-hidden','true');return span;};
+          const back=makeLink(null,'','',collection);
+          back.className='gallery-return';
+          project.nav.replaceChildren(
+            previous?makeLink(previous,'Previous','prev',collection):empty(),
+            back,
+            next?makeLink(next,'Next','next',collection):empty()
+          );
+        }else{
+          project.nav.replaceChildren(
+            makeLink(previous,'Previous','prev',collection),
+            makeLink(next,'Next','next',collection)
+          );
+        }
       });
       managed=current;
     }
