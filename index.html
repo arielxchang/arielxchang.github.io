@@ -487,6 +487,13 @@ main .detail-nav--art a[rel="prev"]{justify-self:start;text-align:left}
 main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 @media(max-width:480px){main .detail-nav--art a{font-size:11px;letter-spacing:.04em;overflow-wrap:anywhere}}
 @media(max-width:650px){main .art-process-description{margin:18px auto 26px}}
+
+/* Consistent project facts: aligned labels, values and row spacing. */
+main .detail-intro > .facts{align-self:start;width:100%;min-width:0}
+main .detail-intro > .facts div{align-items:baseline;gap:12px;padding:12px 0;line-height:1.45}
+main .detail-intro > .facts dt{flex:0 0 72px}
+main .detail-intro > .facts dd{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){main .detail-intro > .facts div{padding:10px 0;gap:10px}}
 </style>
 </head>
 <body>
@@ -591,8 +598,11 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p>A custom metal jig that aligns wooden packaging components for safer, more consistent assembly.</p></div>
 <dl class="facts">
 <div><dt>Date</dt><dd>July 2026</dd></div>
+<div><dt>Context</dt><dd>Manufacturing engineering internship</dd></div>
 <div><dt>Role</dt><dd>Mechanical / manufacturing engineering intern</dd></div>
-<div><dt>Software</dt><dd>Autodesk Inventor</dd></div><div><dt>Focus</dt><dd>Assembly and fabrication</dd></div></dl></div>
+<div><dt>Software</dt><dd>Autodesk Inventor</dd></div>
+<div><dt>Methods</dt><dd>Sheet-metal design, prototyping, welding</dd></div>
+</dl></div>
 <figure class="cad-figure">
 <div class="jig-render"><img src="assets/jig-transparent.svg" alt="Isometric illustration of a slimmer sheet-metal alignment jig with folded locator tabs"></div>
 <figcaption>Material-saving jig concept — CAD-style reconstruction.</figcaption></figure>
@@ -610,10 +620,12 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h1>Autonomous Raspberry Pi robot</h1>
 <p>An autonomous Raspberry Pi robot designed to navigate a maze using sensors and deliver cargo to designated drop-off locations.</p></div>
 <dl class="facts">
-<div><dt>Dates</dt><dd>Aug 2025–May 2026</dd></div>
-<div><dt>Context</dt><dd>Purdue Honors FYE</dd></div>
-<div><dt>Tools</dt><dd>Raspberry Pi, Python</dd></div>
-<div><dt>Focus</dt><dd>Mechanical design &amp; Python programming</dd></div></dl></div>
+<div><dt>Date</dt><dd>August 2025–May 2026</dd></div>
+<div><dt>Context</dt><dd>Purdue Honors First-Year Engineering</dd></div>
+<div><dt>Role</dt><dd>Mechanical design lead</dd></div>
+<div><dt>Software</dt><dd>Python</dd></div>
+<div><dt>Methods</dt><dd>Raspberry Pi, mechanical design, fabrication, testing</dd></div>
+</dl></div>
 <figure class="media robot-photo robot-overview"><img src="assets/robot-overview.webp" alt="Three-quarter view of the assembled robot with the front sensor, wiring, orange enclosure and articulated linkage"></figure>
 <p class="caption">The assembled robot, showing its sensor, chassis, and mechanical linkage.</p>
 <div class="detail-body">
@@ -637,9 +649,11 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h1>Wooden toy trucks</h1>
 <p>Wooden front-end loader toys designed and built for donation to Toys for Tots.</p></div>
 <dl class="facts">
-<div><dt>Year</dt><dd>2024</dd></div>
+<div><dt>Date</dt><dd>2024</dd></div>
 <div><dt>Context</dt><dd>Blue Valley CAPS</dd></div>
-<div><dt>Tools</dt><dd>Fusion 360, CNC, woodworking</dd></div></dl></div>
+<div><dt>Software</dt><dd>Fusion 360</dd></div>
+<div><dt>Methods</dt><dd>CNC machining, woodworking, assembly-line manufacturing</dd></div>
+</dl></div>
 <figure class="truck-result"><div class="truck-crop truck-finished"><img src="assets/toy-truck.webp" alt="Completed wooden front-end loader toys painted light blue and dark blue"></div><figcaption>Finished toy trucks ready for holiday donation.</figcaption></figure>
 <div class="detail-body">
 <h2>design & fabrication</h2>
@@ -657,9 +671,10 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h1>Strongman carnival game</h1>
 <p>A hand-painted high-striker hammer game designed and built for a local elementary school community event.</p></div>
 <dl class="facts">
-<div><dt>Year</dt><dd>2025</dd></div>
+<div><dt>Date</dt><dd>2025</dd></div>
 <div><dt>Context</dt><dd>Blue Valley CAPS</dd></div>
-<div><dt>Methods</dt><dd>MIG welding, metal band saws, woodworking, drilling</dd></div></dl></div>
+<div><dt>Methods</dt><dd>MIG welding, band saws, woodworking, drilling, sanding</dd></div>
+</dl></div>
 <section class="fabrication-detail">
 <h2>welding &amp; fabrication</h2>
 <figure>
@@ -686,8 +701,9 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p>A team project to design an air-engine-powered boat and document its components with technical drawings.</p></div>
 <dl class="facts">
 <div><dt>Date</dt><dd>December 2025</dd></div>
-<div><dt>Course</dt><dd>Purdue ME 164 — Geometric and Annotation Modeling</dd></div>
+<div><dt>Context</dt><dd>Purdue ME 164 — Geometric and Annotation Modeling</dd></div>
 <div><dt>Software</dt><dd>Siemens NX</dd></div>
+<div><dt>Methods</dt><dd>3D modeling, assembly drawings, GD&amp;T</dd></div>
 </dl></div>
 <div class="drawing-section">
 <h2>air engine assembly</h2>
@@ -707,9 +723,11 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h1>Wheel rim design</h1>
 <p>A multi-spoke wheel rim balancing visual form with specified dimensional constraints.</p></div>
 <dl class="facts">
-<div><dt>Course</dt><dd>Purdue ME 164 · 2025</dd></div>
+<div><dt>Date</dt><dd>2025</dd></div>
+<div><dt>Context</dt><dd>Purdue ME 164 — Geometric and Annotation Modeling</dd></div>
 <div><dt>Software</dt><dd>Siemens NX</dd></div>
-<div><dt>Focus</dt><dd>Form, dimensional requirements &amp; CAD modeling</dd></div></dl></div>
+<div><dt>Methods</dt><dd>3D modeling, section views</dd></div>
+</dl></div>
 <figure class="cad-figure">
 <div class="rim-viewport"><img src="assets/wheel-rim.webp" alt="Full silver-colored multi-spoke wheel rim in the center, with two sectional views showing the internal profile on either side"></div>
 <figcaption>Complete rim model and two section views.</figcaption></figure>
@@ -758,8 +776,9 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h1>ASCII studies</h1>
 <p>A Python image-to-ASCII program exploring light, shadow, and form through typography.</p></div>
 <dl class="facts">
-<div><dt>Medium</dt><dd>Python</dd></div>
-<div><dt>Focus</dt><dd>Pattern, contrast &amp; representation</dd></div></dl></div>
+<div><dt>Medium</dt><dd>Digital art · Animation</dd></div>
+<div><dt>Process</dt><dd>Python · Image-to-ASCII conversion, stop motion</dd></div>
+</dl></div>
 <div class="art-feature-note art-process-description ascii-process">
 <h2>from image to characters</h2>
 <p>Using Python, I developed an image-to-ASCII program that maps image tones to characters of varying visual density, preserving recognizable shapes while creating new textures. I explored the technique through both still images and animation.</p></div>
@@ -784,6 +803,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p>A handmade pendant inspired by the delicate form of an orchid.</p></div>
 <dl class="facts">
 <div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div>
+<div><dt>Process</dt><dd>Metal texturing, hand sawing, soldering, stone setting</dd></div>
 </dl></div>
 <div class="art-feature">
 <figure class="pendant-feature">
@@ -799,7 +819,10 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p class="eyebrow">Art / metalwork</p>
 <h1>Coin pendant</h1>
 <p>A layered metal pendant exploring texture and contrast.</p></div>
-<dl class="facts"><div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div></dl></div>
+<dl class="facts">
+<div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div>
+<div><dt>Process</dt><dd>Metal texturing, layering, pin joining</dd></div>
+</dl></div>
 <div class="art-feature">
 <figure class="object-feature"><img src="assets/coin-pendant-cutout.webp" alt="Layered coin pendant with a hammered copper-colored edge and brass bail"></figure>
 <div class="art-feature-note">
@@ -812,7 +835,10 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p class="eyebrow">Art / ceramics</p>
 <h1>Woven ceramic dish</h1>
 <p>A hand-built ceramic dish finished with a pale glaze and a pink bow.</p></div>
-<dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand building</dd></div></dl></div>
+<dl class="facts">
+<div><dt>Medium</dt><dd>Ceramics</dd></div>
+<div><dt>Process</dt><dd>Slab building, weaving, glazing</dd></div>
+</dl></div>
 <div class="art-feature">
 <figure class="object-feature"><img src="assets/woven-dish-cutout.webp" alt="Cream-colored woven ceramic dish with a pink bow"></figure>
 <div class="art-feature-note">
@@ -825,7 +851,10 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p class="eyebrow">Art / ceramics</p>
 <h1>Salt &amp; pepper shakers</h1>
 <p>Functional seashell and starfish shakers, hand-modeled in clay and finished with cream and soft pink glazes.</p></div>
-<dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand modeling</dd></div></dl></div>
+<dl class="facts">
+<div><dt>Medium</dt><dd>Ceramics</dd></div>
+<div><dt>Process</dt><dd>Slab molding, hollow forming, glazing</dd></div>
+</dl></div>
 <div class="art-feature">
 <figure class="object-feature"><img src="assets/ceramic-shakers-cutout.webp" alt="Hand-modeled glazed ceramic seashell and starfish shakers"></figure>
 <div class="art-feature-note">
@@ -841,7 +870,8 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <p>Relief prints exploring organic forms through contrast, line, and texture.</p></div>
 <dl class="facts">
 <div><dt>Medium</dt><dd>Linocut · Ink on paper</dd></div>
-<div><dt>Process</dt><dd>Hand carving &amp; relief printing</dd></div></dl></div>
+<div><dt>Process</dt><dd>Hand carving, relief printing</dd></div>
+</dl></div>
 <section class="art-process printmaking-pair">
 <h2>fish — carving &amp; print</h2><div class="art-process-grid">
 <figure><div class="print-crop fish-carve"><img src="assets/fish-carving.webp" alt="Fish relief carved into pale linoleum, facing left" loading="lazy"></div><figcaption>Carved linoleum block</figcaption></figure>
