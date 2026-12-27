@@ -477,6 +477,14 @@ main [data-view="work"] .project-picture.jig-picture,main [data-view="work"] .ji
 main [data-view="work"] {
   padding-bottom: 40px;
 }
+
+/* Consistent process notes and explicit gallery-return links for art projects. */
+main .art-feature .object-feature{width:100%;min-width:0;margin:0 auto}
+main .art-process-description{max-width:900px;margin:24px auto 36px}
+main .art-process-description p{max-width:720px}
+main .gallery-back{display:inline-flex;align-items:center;min-height:32px;gap:8px}
+main .gallery-back::before{content:"←";font-size:15px;line-height:1}
+@media(max-width:650px){main .art-process-description{margin:18px auto 26px}}
 </style>
 </head>
 <body>
@@ -708,7 +716,7 @@ main [data-view="work"] {
 <div>
 <p>I developed the spoke pattern, hub, and rim geometry in Siemens NX, focusing on proportion and symmetry. Section views reveal the internal profile.</p></div></div>
 <div class="detail-nav"><a href="#work">All work</a></div></section>
-<section class="view detail creative-gallery" data-view="art" hidden><a href="#work" class="back">Home</a>
+<section class="view detail creative-gallery" data-view="art" hidden>
 <div class="detail-intro">
 <div>
 <h1>Art &amp; Code</h1>
@@ -741,7 +749,7 @@ main [data-view="work"] {
 <div class="creative-image object-thumb"><img src="assets/ceramic-shakers-cutout.webp" alt="Hand-modeled cream seashell and pink starfish ceramic salt and pepper shakers"></div>
 <div class="creative-label"><div><h3>Salt &amp; pepper shakers</h3><p>Ceramics · Hand modeling</p></div></div></a></div>
 </section>
-<section class="view detail ascii-detail" data-view="ascii" hidden><a href="#art" class="back">Art &amp; Code</a>
+<section class="view detail ascii-detail" data-view="ascii" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Creative coding / digital art</p>
@@ -750,10 +758,9 @@ main [data-view="work"] {
 <dl class="facts">
 <div><dt>Medium</dt><dd>Python</dd></div>
 <div><dt>Focus</dt><dd>Pattern, contrast &amp; representation</dd></div></dl></div>
-<div class="detail-body ascii-process">
+<div class="art-feature-note art-process-description ascii-process">
 <h2>from image to characters</h2>
-<div>
-<p>Using Python, I developed an image-to-ASCII program that maps image tones to characters of varying visual density, preserving recognizable shapes while creating new textures. I explored the technique through both still images and animation.</p></div></div>
+<p>Using Python, I developed an image-to-ASCII program that maps image tones to characters of varying visual density, preserving recognizable shapes while creating new textures. I explored the technique through both still images and animation.</p></div>
 <div class="ascii-works">
 <figure><a class="ascii-image-frame ascii-fish-frame" href="assets/ascii-fish.webp" target="_blank" rel="noopener"><img src="assets/ascii-fish.webp" alt="School of fish formed from densely arranged ASCII characters"></a>
 <figcaption>Fish study.</figcaption></figure>
@@ -767,7 +774,7 @@ main [data-view="work"] {
 </figure></section>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
 
-<section class="view detail art-detail orchid-detail" data-view="orchid" hidden><a href="#art" class="back">Art &amp; Code</a>
+<section class="view detail art-detail orchid-detail" data-view="orchid" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Art / metalwork</p>
@@ -775,7 +782,7 @@ main [data-view="work"] {
 <p>A handmade pendant inspired by the delicate form of an orchid.</p></div>
 <dl class="facts">
 <div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div>
-<div><dt>Form</dt><dd>Floral pendant</dd></div></dl></div>
+</dl></div>
 <div class="art-feature">
 <figure class="pendant-feature">
 <div class="pendant-crop"><img src="assets/orchid-cutout.webp" alt="Silver-colored flower-shaped pendant with textured petals and a clear center stone"></div>
@@ -784,20 +791,47 @@ main [data-view="work"] {
 <h2>working with metal</h2>
 <p>To recreate the delicate grooves and textures of orchid petals, I carefully cut patterns into textured paper and rolled them with sheet metal to transfer the impressions. I then hand-sawed the individual petals, shaped and soldered the pieces together, and set the central stone using bezel and tube-setting techniques.</p></div></div>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
-<section class="view detail art-detail" data-view="coin-pendant" hidden><a href="#art" class="back">Art &amp; Code</a>
-<div class="detail-intro"><div><h1>Coin pendant</h1><p>A layered metal pendant exploring texture and contrast.</p><p>For this project, I was challenged to create a piece without soldering. I imprinted several textures onto different types of metal and joined the layers with pins.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div></dl></div>
+<section class="view detail art-detail" data-view="coin-pendant" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
+<div class="detail-intro">
+<div>
+<p class="eyebrow">Art / metalwork</p>
+<h1>Coin pendant</h1>
+<p>A layered metal pendant exploring texture and contrast.</p></div>
+<dl class="facts"><div><dt>Medium</dt><dd>Metalwork · Jewelry</dd></div></dl></div>
+<div class="art-feature">
 <figure class="object-feature"><img src="assets/coin-pendant-cutout.webp" alt="Layered coin pendant with a hammered copper-colored edge and brass bail"></figure>
+<div class="art-feature-note">
+<h2>working with metal</h2>
+<p>For this project, I was challenged to create a piece without soldering. I imprinted several textures onto different types of metal and joined the layers with pins.</p></div></div>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
-<section class="view detail art-detail" data-view="woven-dish" hidden><a href="#art" class="back">Art &amp; Code</a>
-<div class="detail-intro"><div><h1>Woven ceramic dish</h1><p>A hand-built ceramic dish finished with a pale glaze and a pink bow.</p><p>I rolled out a slab of clay, cut it into strips, and carefully shaped and wove the strips around a cardboard box form to create the basket.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand building</dd></div></dl></div>
+<section class="view detail art-detail" data-view="woven-dish" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
+<div class="detail-intro">
+<div>
+<p class="eyebrow">Art / ceramics</p>
+<h1>Woven ceramic dish</h1>
+<p>A hand-built ceramic dish finished with a pale glaze and a pink bow.</p></div>
+<dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand building</dd></div></dl></div>
+<div class="art-feature">
 <figure class="object-feature"><img src="assets/woven-dish-cutout.webp" alt="Cream-colored woven ceramic dish with a pink bow"></figure>
+<div class="art-feature-note">
+<h2>weaving with clay</h2>
+<p>I rolled out a slab of clay, cut it into strips, and carefully shaped and wove the strips around a cardboard box form to create the basket.</p></div></div>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
-<section class="view detail art-detail" data-view="ceramic-shakers" hidden><a href="#art" class="back">Art &amp; Code</a>
-<div class="detail-intro"><div><h1>Salt &amp; pepper shakers</h1><p>Functional seashell and starfish shakers, hand-modeled in clay and finished with cream and soft pink glazes.</p><p>I used slabs of clay to mold hollow forms for both shakers.</p></div><dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand modeling</dd></div></dl></div>
+<section class="view detail art-detail" data-view="ceramic-shakers" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
+<div class="detail-intro">
+<div>
+<p class="eyebrow">Art / ceramics</p>
+<h1>Salt &amp; pepper shakers</h1>
+<p>Functional seashell and starfish shakers, hand-modeled in clay and finished with cream and soft pink glazes.</p></div>
+<dl class="facts"><div><dt>Medium</dt><dd>Ceramics · Hand modeling</dd></div></dl></div>
+<div class="art-feature">
 <figure class="object-feature"><img src="assets/ceramic-shakers-cutout.webp" alt="Hand-modeled glazed ceramic seashell and starfish shakers"></figure>
+<div class="art-feature-note">
+<h2>shaping hollow forms</h2>
+<p>I used slabs of clay to mold hollow forms for both shakers.</p></div></div>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
 <section class="view detail art-detail" data-view="linocut" hidden>
-<a href="#art" class="back">Art &amp; Code</a>
+<a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
 <p class="eyebrow">Art / printmaking</p>
@@ -816,7 +850,10 @@ main [data-view="work"] {
 <figure><div class="print-crop orchid-crop"><img src="assets/orchid-linocut-carving.webp" alt="Hand-carved orchid relief with detailed petal lines" loading="lazy"></div><figcaption>Carved linoleum block</figcaption></figure>
 <figure><div class="print-crop orchid-crop orchid-finish"><img src="assets/orchid-linocut-print.webp" alt="Black orchid relief impression on paper" loading="lazy"></div><figcaption>Finished ink impression</figcaption></figure>
 </div></section>
+<div class="art-feature-note art-process-description">
+<h2>carving and printing</h2>
 <p>I began each print by drawing directly onto a linoleum block, then carefully hand-carved the designs. After carving, I inked the blocks and printed them using a refurbished 1959 Vandercook Universal 1 proof press, which I learned to operate for this process.</p>
+</div>
 <div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
 
 <!-- PROFILE: edit the paragraphs below to update your bio, education and hobbies. -->
@@ -922,7 +959,7 @@ main [data-view="work"] {
 
 </main>
 <script>
-(function(){const views=[...document.querySelectorAll('[data-view]')];const names=views.map(v=>v.dataset.view);const titles={'alignment-jig':'Custom alignment jig','wheel-rim':'Wheel rim design','art':'art & code','linocut':'Fish linocut','ascii':'ASCII studies','orchid':'Orchid pendant','coin-pendant':'Coin pendant','woven-dish':'Woven ceramic dish','ceramic-shakers':'Sea-inspired salt & pepper shakers','robot':'Autonomous Raspberry Pi robot','about':'Profile','resume':'Resume','contact':'Contact','toy-trucks':'Wooden toy trucks','carnival':'Strongman carnival game','me164':'Air engine design'};const header=document.querySelector('header.top');function measureHeader(){document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px')}measureHeader();if('ResizeObserver' in window)new ResizeObserver(measureHeader).observe(header);else window.addEventListener('resize',measureHeader);function route(){let key=location.hash.slice(1)||'work';if(key==='main')return;const scrollContact=key==='contact';if(scrollContact)key='about';if(key==='ascii-motion')key='ascii';if(key==='air-engine'||key==='boat')key='me164';const scrollProjects=key==='projects';if(scrollProjects||!names.includes(key))key='work';for(const v of views){v.hidden=v.dataset.view!==key;if(v.hidden)v.querySelectorAll('video').forEach(video=>video.pause());}document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(['art','linocut','ascii','orchid','coin-pendant','woven-dish','ceramic-shakers'].includes(key)?'art':(['about','resume','contact'].includes(key)?key:'work')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=key==='work'?'Ariel Chang':'Ariel Chang — '+titles[key];if(scrollContact)requestAnimationFrame(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'}));else if(scrollProjects)requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}));else window.scrollTo({top:0,behavior:'instant'});}window.addEventListener('hashchange',route);route();})();
+(function(){const views=[...document.querySelectorAll('[data-view]')];const names=views.map(v=>v.dataset.view);const titles={'alignment-jig':'Custom alignment jig','wheel-rim':'Wheel rim design','art':'Art & Code','linocut':'Fish linocut','ascii':'ASCII studies','orchid':'Orchid pendant','coin-pendant':'Coin pendant','woven-dish':'Woven ceramic dish','ceramic-shakers':'Sea-inspired salt & pepper shakers','robot':'Autonomous Raspberry Pi robot','about':'Profile','resume':'Resume','contact':'Contact','toy-trucks':'Wooden toy trucks','carnival':'Strongman carnival game','me164':'Air engine design'};const header=document.querySelector('header.top');function measureHeader(){document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px')}measureHeader();if('ResizeObserver' in window)new ResizeObserver(measureHeader).observe(header);else window.addEventListener('resize',measureHeader);function route(){let key=location.hash.slice(1)||'work';if(key==='main')return;const scrollContact=key==='contact';if(scrollContact)key='about';if(key==='ascii-motion')key='ascii';if(key==='air-engine'||key==='boat')key='me164';const scrollProjects=key==='projects';if(scrollProjects||!names.includes(key))key='work';for(const v of views){v.hidden=v.dataset.view!==key;if(v.hidden)v.querySelectorAll('video').forEach(video=>video.pause());}document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(['art','linocut','ascii','orchid','coin-pendant','woven-dish','ceramic-shakers'].includes(key)?'art':(['about','resume','contact'].includes(key)?key:'work')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title=key==='work'?'Ariel Chang':'Ariel Chang — '+titles[key];if(scrollContact)requestAnimationFrame(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'}));else if(scrollProjects)requestAnimationFrame(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}));else window.scrollTo({top:0,behavior:'instant'});}window.addEventListener('hashchange',route);route();})();
 // Generate project navigation from the displayed card order (no separate order list).
 (function(){
   const collections=[
