@@ -482,10 +482,8 @@ main [data-view="work"] {
 main .art-feature .object-feature{width:100%;min-width:0;margin:0 auto}
 main .art-process-description{max-width:900px;margin:24px auto 36px}
 main .art-process-description p{max-width:720px}
-main .gallery-back{display:inline-flex;align-items:center;min-height:32px;gap:8px}
-main .detail-nav.detail-nav--art{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,24px);align-items:center}
+main .detail-nav.detail-nav--art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:center}
 main .detail-nav--art a[rel="prev"]{justify-self:start;text-align:left}
-main .detail-nav--art a.gallery-return{justify-self:center;text-align:center}
 main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 @media(max-width:480px){main .detail-nav--art a{font-size:11px;letter-spacing:.04em;overflow-wrap:anywhere}}
 @media(max-width:650px){main .art-process-description{margin:18px auto 26px}}
@@ -776,7 +774,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <video controls playsinline preload="metadata" poster="assets/ascii-horse-poster.webp" aria-label="ASCII horse stop-motion animation"><source src="assets/ascii-horse.mp4" type="video/mp4"><a href="assets/ascii-horse.mp4">Open animation</a></video>
 <figcaption>A stop-motion study of rhythm, contrast, and movement using ASCII characters.</figcaption>
 </figure></section>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 
 <section class="view detail art-detail orchid-detail" data-view="orchid" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
@@ -794,7 +792,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <div class="art-feature-note">
 <h2>working with metal</h2>
 <p>To recreate the delicate grooves and textures of orchid petals, I carefully cut patterns into textured paper and rolled them with sheet metal to transfer the impressions. I then hand-sawed the individual petals, shaped and soldered the pieces together, and set the central stone using bezel and tube-setting techniques.</p></div></div>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 <section class="view detail art-detail" data-view="coin-pendant" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
@@ -807,7 +805,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <div class="art-feature-note">
 <h2>working with metal</h2>
 <p>For this project, I was challenged to create a piece without soldering. I imprinted several textures onto different types of metal and joined the layers with pins.</p></div></div>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 <section class="view detail art-detail" data-view="woven-dish" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
@@ -820,7 +818,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <div class="art-feature-note">
 <h2>weaving with clay</h2>
 <p>I rolled out a slab of clay, cut it into strips, and carefully shaped and wove the strips around a cardboard box form to create the basket.</p></div></div>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 <section class="view detail art-detail" data-view="ceramic-shakers" hidden><a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
 <div>
@@ -833,7 +831,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <div class="art-feature-note">
 <h2>shaping hollow forms</h2>
 <p>I used slabs of clay to mold hollow forms for both shakers.</p></div></div>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 <section class="view detail art-detail" data-view="linocut" hidden>
 <a href="#art" class="back gallery-back">Back to gallery</a>
 <div class="detail-intro">
@@ -858,7 +856,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 <h2>carving and printing</h2>
 <p>I began each print by drawing directly onto a linoleum block, then carefully hand-carved the designs. After carving, I inked the blocks and printed them using a refurbished 1959 Vandercook Universal 1 proof press, which I learned to operate for this process.</p>
 </div>
-<div class="detail-nav"><a href="#art">Back to gallery</a></div></section>
+<div class="detail-nav"></div></section>
 
 <!-- PROFILE: edit the paragraphs below to update your bio, education and hobbies. -->
 <section class="view about" data-view="about" hidden>
@@ -968,7 +966,7 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
 (function(){
   const collections=[
     {grid:'[data-view="work"] .projects',card:'.project-card',href:'#work',label:'All work'},
-    {grid:'[data-view="art"] .creative-grid',card:'.creative-card',href:'#art',label:'Back to gallery',centerBack:true}
+    {grid:'[data-view="art"] .creative-grid',card:'.creative-card',href:'#art',label:'Back to gallery',topBackOnly:true}
   ];
   function makeLink(project,prefix,rel,collection){
     const a=document.createElement('a');
@@ -997,18 +995,15 @@ main .detail-nav--art a[rel="next"]{justify-self:end;text-align:right}
       });
       const current=new Set(projects.map(project=>project.nav));
       for(const nav of managed){
-        if(!current.has(nav)){nav.classList.remove('detail-nav--art');nav.replaceChildren(makeLink(null,'','',collection));}
+        if(!current.has(nav)){nav.classList.remove('detail-nav--art');if(collection.topBackOnly)nav.replaceChildren();else nav.replaceChildren(makeLink(null,'','',collection));}
       }
       projects.forEach((project,index)=>{
         const previous=projects[index-1],next=projects[index+1];
-        project.nav.classList.toggle('detail-nav--art',Boolean(collection.centerBack));
-        if(collection.centerBack){
+        project.nav.classList.toggle('detail-nav--art',Boolean(collection.topBackOnly));
+        if(collection.topBackOnly){
           const empty=()=>{const span=document.createElement('span');span.setAttribute('aria-hidden','true');return span;};
-          const back=makeLink(null,'','',collection);
-          back.className='gallery-return';
           project.nav.replaceChildren(
             previous?makeLink(previous,'Previous','prev',collection):empty(),
-            back,
             next?makeLink(next,'Next','next',collection):empty()
           );
         }else{
