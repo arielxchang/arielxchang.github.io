@@ -455,11 +455,17 @@ main [data-view="work"] .hero .intro{font-size:clamp(10.5px,2.4vw,13px);color:#7
 /* Original collage: crop x=690 to 1390, y=225 to 785 (1400 × 2000 source).
    This keeps the entire unpainted prototype inside the consistent 4:3 project tile. */
 main [data-view="work"] .project-image.toy-prototype{
-  position:relative;flex:none;width:88%;height:auto;aspect-ratio:5/4;overflow:hidden;mix-blend-mode:multiply
+  position:relative;flex:none;width:88%;height:auto;aspect-ratio:5/4;overflow:hidden;mix-blend-mode:multiply;transition:transform .35s ease
 }
 main [data-view="work"] .project-image.toy-prototype img{
   position:absolute;display:block;width:200%;height:auto;max-width:none;max-height:none;
   padding:0;top:-40.1786%;left:-98.5714%;transform:none;object-fit:unset
+}
+@media (prefers-reduced-motion: no-preference){
+  main [data-view="work"] .project-card[href="#toy-trucks"]:hover .toy-prototype,
+  main [data-view="work"] .project-card[href="#toy-trucks"]:focus-visible .toy-prototype{
+    transform:scale(1.02)
+  }
 }
 main [data-view="carnival"] .fabrication-detail{margin:12px auto 34px}
 
